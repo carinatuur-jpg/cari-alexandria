@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hand-drawn pet portraits &amp; commissions from your photo | Cari's Alexandria</title>
-<meta name="description" content="Custom pencil portraits of pets and people, drawn by hand from your photo. Commissions from \u20ac35 and signed prints from \u20ac25. Based in Nijmegen, posted anywhere.">
+<title>Cari's Alexandria — hand-drawn portraits &amp; animal studies</title>
+<meta name="description" content="Custom pencil and ink portraits of people and pets, drawn by hand from your photo. Browse the gallery, request a commission, or take a print home. Based in Nijmegen.">
 
 <meta property="og:title" content="Cari's Alexandria — hand-drawn portraits &amp; animal studies">
 <meta property="og:description" content="Send a photo, get a drawing. Graphite and ink portraits of people and pets.">
@@ -21,10 +21,12 @@
 
 <style>
 /* ============================================================
-   Cari's Alexandria
-   Palette taken from the two real sketchbook covers:
-   dusty rose (the pink book) and sage (the green book),
-   on cool paper with graphite ink.
+   Cari's Alexandria — home/hub rebuild, September 2026.
+   Same palette as before: dusty rose (pink book) + sage (green
+   book), on cool paper with graphite ink. Structure is new —
+   a central Home with a fixed dock, five category cards, a
+   full-screen piece viewer, and a background "wall" you can
+   step into.
    ============================================================ */
 :root{
   --paper:#E7E5DF;
@@ -41,6 +43,7 @@
   --mono:'JetBrains Mono', ui-monospace, monospace;
 
   --pad:clamp(1.2rem, 5vw, 4rem);
+  --dock-h: 4.6rem;
 }
 
 *{box-sizing:border-box;}
@@ -57,10 +60,11 @@ body{
   font-size:17px;
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom));
 }
 img{max-width:100%; display:block;}
 a{color:inherit;}
-button{font:inherit; color:inherit; cursor:pointer;}
+button{font:inherit; color:inherit; cursor:pointer; background:none; border:none;}
 
 body::before{
   content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.45;
@@ -73,54 +77,6 @@ body::before{
   font-family:var(--mono); font-size:0.7rem; letter-spacing:0.18em;
   text-transform:uppercase; color:var(--graphite-soft); margin:0;
 }
-
-/* ---------------- nav ---------------- */
-.nav{
-  position:sticky; top:0; z-index:40;
-  background:rgba(231,229,223,0.92);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.nav__in{
-  max-width:1180px; margin:0 auto; padding:0.75rem var(--pad);
-  display:flex; align-items:center; justify-content:space-between; gap:1rem;
-}
-.nav__mark{font-family:var(--display); font-size:1.05rem; text-decoration:none;}
-.nav__mark em{font-style:italic; color:var(--rose);}
-.nav__links{display:flex; gap:1.4rem; align-items:center;}
-.nav__links a{
-  font-family:var(--mono); font-size:0.72rem; letter-spacing:0.12em;
-  text-transform:uppercase; text-decoration:none; color:var(--graphite);
-  padding-bottom:2px; border-bottom:1px solid transparent;
-}
-.nav__links a:hover,.nav__links a:focus-visible{color:var(--ink); border-bottom-color:var(--rose);}
-.nav__cta{
-  background:var(--ink); color:var(--paper-2) !important;
-  border-radius:2px; padding:0.5rem 1rem; border-bottom:none !important;
-}
-.nav__cta:hover{background:var(--rose);}
-@media (max-width:760px){ .nav__links a:not(.nav__cta){display:none;} }
-
-/* ---------------- hero ---------------- */
-.hero{padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(2rem,5vw,3.5rem);}
-.hero__grid{
-  display:grid; grid-template-columns:1.05fr 0.95fr;
-  gap:clamp(1.8rem,4vw,3.5rem); align-items:center;
-}
-@media (max-width:880px){ .hero__grid{grid-template-columns:1fr;} }
-
-.hero h1{
-  font-family:var(--display);
-  font-size:clamp(2.6rem,6.5vw,4.6rem);
-  font-weight:400; line-height:1.02; margin:0.8rem 0 0;
-  letter-spacing:-0.015em;
-}
-.hero h1 em{font-style:italic; color:var(--rose);}
-.hero__lede{
-  font-size:clamp(1rem,1.6vw,1.15rem); color:var(--graphite);
-  max-width:44ch; margin:1.4rem 0 0;
-}
-.hero__actions{display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:2rem;}
 .btn{
   display:inline-block; text-decoration:none; border:none; border-radius:2px;
   font-family:var(--mono); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;
@@ -131,123 +87,96 @@ body::before{
 .btn--line{background:none; color:var(--ink); border:1px solid var(--ink);}
 .btn--line:hover{border-color:var(--rose); color:var(--rose);}
 
-.hero__facts{
-  display:flex; gap:2rem; margin-top:2.4rem; padding-top:1.4rem;
-  border-top:1px solid var(--line); flex-wrap:wrap;
+/* ---------------- view shell ---------------- */
+.view{display:none;}
+.view.is-active{display:block;}
+.view__head{
+  padding:clamp(2rem,6vw,3.2rem) 0 clamp(1.2rem,3vw,1.8rem);
+  border-bottom:1px solid var(--line); margin-bottom:clamp(1.6rem,4vw,2.6rem);
 }
-.hero__fact strong{
-  display:block; font-family:var(--display); font-size:1.5rem; font-weight:500; line-height:1;
-}
-.hero__fact span{
-  font-family:var(--mono); font-size:0.68rem; letter-spacing:0.12em;
-  text-transform:uppercase; color:var(--graphite-soft);
-}
-
-.plate{position:relative; background:var(--paper-2); padding:0.9rem; border:1px solid var(--line); margin:0;}
-.plate img{width:100%; filter:contrast(1.05);}
-.plate__cap{
-  display:flex; justify-content:space-between; gap:1rem;
-  font-family:var(--mono); font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase;
-  color:var(--graphite-soft); margin-top:0.7rem;
-}
-
-/* ---------------- sections ---------------- */
-.section{padding:clamp(3rem,7vw,5.5rem) 0; border-top:1px solid var(--line);}
-.section__head{margin-bottom:clamp(1.8rem,4vw,3rem); max-width:60ch;}
-.section__head h2{
+.view__head h1{
   font-family:var(--display); font-weight:400;
-  font-size:clamp(1.9rem,4vw,2.9rem); line-height:1.08; margin:0.5rem 0 0;
+  font-size:clamp(2rem,5vw,3.2rem); line-height:1.05; margin:0.5rem 0 0;
 }
-.section__head p{color:var(--graphite); margin:0.9rem 0 0;}
+.view__head h1 em{font-style:italic; color:var(--rose);}
+.view__head p{color:var(--graphite); max-width:56ch; margin:1rem 0 0;}
+.view--body{padding-bottom:clamp(3rem,6vw,4.5rem);}
 
-/* ---------------- commissions ---------------- */
-.lanes{display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,3vw,2rem);}
-@media (max-width:880px){ .lanes{grid-template-columns:1fr;} }
+/* ---------------- HOME ---------------- */
+#home{position:relative; min-height:calc(100vh - var(--dock-h)); overflow:hidden;}
+.home-wall{
+  position:absolute; inset:0; z-index:0; cursor:pointer;
+  opacity:0.14; filter:grayscale(0.35);
+}
+.home-wall__grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+  gap:2px; height:100%; width:100%;
+}
+.home-wall__grid img{width:100%; height:100%; object-fit:cover;}
+.home-wall__hint{
+  display:none; /* the visible, clickable hint lives in the hero card instead —
+                    see .home-hero__hint. This absolute one stays out of the
+                    way of the fixed dock at the bottom of the page. */
+}
+.home-hero__hint{
+  display:inline-block; margin-top:1.1rem; cursor:pointer;
+  font-family:var(--mono); font-size:0.64rem; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--graphite-soft); border-bottom:1px dashed var(--graphite-soft); padding-bottom:2px;
+}
+.home-hero__hint:hover{color:var(--rose); border-bottom-color:var(--rose);}
 
-.lane{background:var(--paper-2); border:1px solid var(--line); display:flex; flex-direction:column;}
-.lane__img{aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--line);}
-.lane__img img{width:100%; height:100%; object-fit:cover; filter:contrast(1.05);}
-.lane__body{padding:clamp(1.2rem,3vw,1.8rem); display:flex; flex-direction:column; flex:1;}
-.lane h3{font-family:var(--display); font-weight:400; font-size:1.6rem; margin:0.4rem 0 0;}
-.lane__note{color:var(--graphite); font-size:0.95rem; margin:0.6rem 0 1.4rem;}
+.home-hero{position:relative; z-index:2; padding:clamp(2.4rem,7vw,4.5rem) 0 clamp(1.4rem,4vw,2rem); text-align:center;}
+.home-hero__card{
+  display:inline-block; background:rgba(243,242,238,0.88); backdrop-filter:blur(6px);
+  border:1px solid var(--line); padding:clamp(1.4rem,4vw,2.2rem) clamp(1.6rem,5vw,3rem);
+  max-width:52ch;
+}
+.home-hero h1{
+  font-family:var(--display); font-weight:400;
+  font-size:clamp(2rem,5.5vw,3.4rem); line-height:1.04; margin:0.6rem 0 0;
+}
+.home-hero h1 em{font-style:italic; color:var(--rose);}
+.home-hero p{color:var(--graphite); margin:1rem 0 0; font-size:0.98rem;}
 
-.tiers{list-style:none; margin:0 0 1.4rem; padding:0; display:flex; flex-direction:column; gap:0.9rem;}
-.tier{
-  display:grid; grid-template-columns:1fr auto; gap:0.3rem 1rem;
-  padding-bottom:0.9rem; border-bottom:1px dashed var(--line);
+.cards{
+  position:relative; z-index:2;
+  display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(0.7rem,2vw,1.2rem);
+  padding:0 var(--pad) clamp(2rem,5vw,3rem);
 }
-.tier:last-child{border-bottom:none; padding-bottom:0;}
-.tier__name{font-weight:600;}
-.tier__price{font-family:var(--display); font-size:1.25rem; white-space:nowrap;}
-.tier__meta{
-  grid-column:1/-1; font-family:var(--mono); font-size:0.68rem;
-  letter-spacing:0.08em; text-transform:uppercase; color:var(--graphite-soft);
-}
-.lane .btn{margin-top:auto; text-align:center;}
+@media (max-width:900px){ .cards{grid-template-columns:repeat(3,1fr);} }
+@media (max-width:560px){ .cards{grid-template-columns:repeat(2,1fr);} }
 
-/* ---------------- process ---------------- */
-.steps{counter-reset:step; display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(1rem,2.5vw,2rem);}
-@media (max-width:880px){ .steps{grid-template-columns:1fr 1fr;} }
-@media (max-width:520px){ .steps{grid-template-columns:1fr;} }
-.step{counter-increment:step; padding-top:1rem; border-top:2px solid var(--ink);}
-.step::before{
-  content:counter(step,decimal-leading-zero);
-  font-family:var(--mono); font-size:0.7rem; letter-spacing:0.12em; color:var(--rose);
+.card{
+  background:var(--paper-2); border:1px solid var(--line); text-align:left;
+  display:flex; flex-direction:column; transition:transform 0.2s ease, border-color 0.2s;
 }
-.step h3{font-family:var(--display); font-weight:400; font-size:1.25rem; margin:0.5rem 0 0.4rem;}
-.step p{margin:0; font-size:0.93rem; color:var(--graphite);}
-
-/* ---------------- library / shelf ---------------- */
-.shelf{display:flex; gap:clamp(1rem,3vw,2rem); flex-wrap:wrap; align-items:flex-end;}
-.book{
-  background:none; border:none; padding:0; text-align:left;
-  width:clamp(150px,20vw,215px);
-  transition:transform 0.25s ease;
-}
-button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
-.book__cover{
-  position:relative; display:block; aspect-ratio:210/290; overflow:hidden;
-  border:1px solid var(--line); border-left:7px solid var(--spine,var(--rose));
-  box-shadow:6px 10px 22px -12px rgba(23,24,26,0.5);
-  background:var(--paper-2);
-}
-.book__cover img{width:100%; height:100%; object-fit:cover;}
-.book__meta{display:block; margin-top:0.8rem;}
-.book__meta strong{font-family:var(--display); font-weight:400; font-size:1.2rem; display:block;}
-.book__meta span{
-  font-family:var(--mono); font-size:0.66rem; letter-spacing:0.1em;
-  text-transform:uppercase; color:var(--graphite-soft);
-}
-.book--soon{opacity:0.45;}
-.book--soon .book__cover{
-  background:repeating-linear-gradient(45deg,var(--paper-2) 0 10px,var(--paper) 10px 20px);
+.card:hover,.card:focus-visible{transform:translateY(-4px); border-color:var(--rose);}
+.card__thumb{aspect-ratio:4/5; overflow:hidden; background:var(--paper);}
+.card__thumb img{width:100%; height:100%; object-fit:cover; filter:contrast(1.05);}
+.card--empty .card__thumb{
   display:flex; align-items:center; justify-content:center; text-align:center;
-  border-left-color:var(--graphite-soft);
+  background:repeating-linear-gradient(45deg,var(--paper-2) 0 10px,var(--paper) 10px 20px);
 }
-.book--soon .book__cover span{
-  font-family:var(--mono); font-size:0.66rem; letter-spacing:0.1em;
-  text-transform:uppercase; color:var(--graphite-soft);
+.card--empty .card__thumb span{
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--graphite-soft); padding:0 0.5rem;
+}
+.card__meta{padding:0.7rem 0.8rem;}
+.card__meta strong{font-family:var(--display); font-weight:400; font-size:1.05rem; display:block;}
+.card__meta span{
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--graphite-soft);
 }
 
-.opened{margin-top:clamp(2rem,5vw,3.5rem); display:none;}
-.opened.is-open{display:block;}
-.opened__bar{
-  display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap;
-  padding-bottom:1rem; border-bottom:1px solid var(--line); margin-bottom:1.6rem;
+/* ---------------- category / gallery grid ---------------- */
+.gallery{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:clamp(0.8rem,2vw,1.4rem);
 }
-.opened__bar h3{font-family:var(--display); font-weight:400; font-size:1.7rem; margin:0;}
-.opened__close{
-  background:none; border:1px solid var(--line); border-radius:2px; padding:0.4rem 0.9rem;
-  font-family:var(--mono); font-size:0.68rem; letter-spacing:0.1em;
-  text-transform:uppercase; color:var(--graphite);
-}
-.opened__close:hover{border-color:var(--ink); color:var(--ink);}
-
-.plates{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:clamp(0.8rem,2vw,1.4rem);}
 .plate-btn{
   background:var(--paper-2); border:1px solid var(--line); padding:0.55rem;
-  display:flex; flex-direction:column; gap:0.55rem;
-  transition:border-color 0.2s, transform 0.2s;
+  display:flex; flex-direction:column; gap:0.55rem; text-align:left;
+  transition:border-color 0.2s, transform 0.2s; width:100%;
 }
 .plate-btn:hover,.plate-btn:focus-visible{border-color:var(--rose); transform:translateY(-3px);}
 .plate-btn img{width:100%; aspect-ratio:4/5; object-fit:cover; filter:contrast(1.05);}
@@ -257,61 +186,140 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
   text-transform:uppercase; color:var(--graphite-soft);
 }
 .plate-btn__cap b{font-weight:400; color:var(--ink); text-transform:none; font-size:0.78rem; font-family:var(--body); text-align:left;}
+.gallery__empty{
+  border:1px dashed var(--line); padding:clamp(2rem,5vw,3rem); text-align:center;
+  color:var(--graphite); background:var(--paper-2);
+}
+.gallery__empty strong{display:block; font-family:var(--display); font-size:1.3rem; font-weight:400; margin-bottom:0.5rem; color:var(--ink);}
 
-/* ---------------- lightbox ---------------- */
-.lb{
+/* ---------------- fullscreen piece viewer ---------------- */
+.viewer{
   position:fixed; inset:0; z-index:80; display:none;
-  background:rgba(20,21,23,0.94);
+  background:rgba(20,21,23,0.96);
   padding:clamp(0.8rem,3vw,2.5rem);
 }
-.lb.is-open{display:flex; flex-direction:column;}
-.lb__top{
+.viewer.is-open{display:flex; flex-direction:column;}
+.viewer__top{
   display:flex; justify-content:space-between; align-items:center; gap:1rem;
   color:var(--paper); font-family:var(--mono); font-size:0.7rem;
   letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.8rem;
 }
-.lb__top button{
-  background:none; border:1px solid rgba(243,242,238,0.35); color:var(--paper-2);
+.viewer__top button{
+  border:1px solid rgba(243,242,238,0.35); color:var(--paper-2);
   border-radius:2px; padding:0.35rem 0.8rem; font-family:var(--mono);
   font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
 }
-.lb__top button:hover{border-color:var(--paper-2);}
-.lb__stage{flex:1; display:flex; align-items:center; justify-content:center; gap:0.8rem; min-height:0;}
-.lb__stage img{max-width:100%; max-height:100%; object-fit:contain; background:var(--paper-2); padding:0.5rem;}
-.lb__nav{
-  background:none; border:1px solid rgba(243,242,238,0.3); color:var(--paper-2);
+.viewer__top button:hover{border-color:var(--paper-2);}
+.viewer__stage{flex:1; display:flex; align-items:center; justify-content:center; gap:0.8rem; min-height:0;}
+.viewer__stage img{max-width:100%; max-height:100%; object-fit:contain; background:var(--paper-2); padding:0.5rem;}
+.viewer__nav{
+  border:1px solid rgba(243,242,238,0.3); color:var(--paper-2);
   width:44px; height:44px; border-radius:50%; flex:none; font-size:1.1rem; line-height:1;
 }
-.lb__nav:hover{border-color:var(--paper-2);}
-.lb__cap{color:var(--paper); text-align:center; margin-top:0.9rem;}
-.lb__cap strong{font-family:var(--display); font-weight:400; font-size:1.2rem; display:block;}
-.lb__cap span{
+.viewer__nav:hover{border-color:var(--paper-2);}
+.viewer__cap{color:var(--paper); text-align:center; margin-top:0.9rem; max-width:60ch; margin-inline:auto;}
+.viewer__cap strong{font-family:var(--display); font-weight:400; font-size:1.2rem; display:block;}
+.viewer__cap span.viewer__meta{
   font-family:var(--mono); font-size:0.66rem; letter-spacing:0.1em;
   text-transform:uppercase; color:rgba(243,242,238,0.6);
 }
-@media (max-width:620px){ .lb__nav{width:38px; height:38px;} }
+.viewer__cap p{margin:0.5rem 0 0; font-size:0.92rem; color:rgba(243,242,238,0.85);}
+@media (max-width:620px){ .viewer__nav{width:38px; height:38px;} }
 
-/* ---------------- order form ---------------- */
-.order{display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:start;}
+/* ---------------- wall mode ---------------- */
+.wallmode{
+  position:fixed; inset:0; z-index:70; display:none;
+  background:var(--paper); overflow-y:auto;
+  padding:clamp(1rem,3vw,2rem) clamp(1rem,3vw,2rem) calc(var(--dock-h) + 2rem);
+}
+.wallmode.is-open{display:block;}
+.wallmode__head{
+  font-family:var(--mono); font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--graphite-soft); margin-bottom:1.2rem; text-align:center;
+}
+.wallmode__grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:0.5rem;
+  max-width:1180px; margin:0 auto;
+}
+.wallmode__grid button{padding:0; overflow:hidden; border:1px solid var(--line); background:var(--paper-2); display:block;}
+.wallmode__grid img{width:100%; aspect-ratio:4/5; object-fit:cover; display:block; transition:transform 0.2s;}
+.wallmode__grid button:hover img,.wallmode__grid button:focus-visible img{transform:scale(1.05);}
+
+/* ---------------- dock ---------------- */
+.dock{
+  position:fixed; left:0; right:0; bottom:0; z-index:75; /* above .wallmode (70), so
+    Home is always clickable — including in wall mode, per spec. */
+  display:flex; align-items:center; justify-content:center; gap:clamp(0.4rem,2vw,1.4rem);
+  height:var(--dock-h); padding:0 0.6rem calc(0 + env(safe-area-inset-bottom));
+  background:rgba(231,229,223,0.94); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+}
+.dock__side{display:flex; align-items:center; gap:clamp(0.3rem,1.6vw,1rem); flex:1; justify-content:space-evenly;
+  min-width:0; transition:opacity 0.2s;}
+.dock__side--left{justify-content:flex-end;}
+.dock__side--right{justify-content:flex-start;}
+.dock__btn{
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.06em; text-transform:uppercase;
+  color:var(--graphite); text-align:center; padding:0.3rem 0.2rem; white-space:nowrap;
+  border-bottom:2px solid transparent;
+}
+.dock__btn:hover,.dock__btn.is-current{color:var(--ink); border-bottom-color:var(--rose);}
+.dock__home{
+  flex:none; width:3.4rem; height:3.4rem; border-radius:50%;
+  background:var(--ink); color:var(--paper-2);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--display); font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase;
+  border:1px solid var(--ink); z-index:2;
+}
+.dock__home:hover{background:var(--rose); border-color:var(--rose);}
+body.wall-open .dock__side{opacity:0; pointer-events:none;}
+@media (max-width:640px){
+  .dock__btn{font-size:0.54rem;}
+  .dock__side{gap:0.4rem;}
+}
+@media (max-width:420px){
+  .dock__btn span{display:none;}
+  .dock__btn::after{content:attr(data-short);}
+}
+
+/* ---------------- commissions (carried over) ---------------- */
+.lanes{display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,3vw,2rem);}
+@media (max-width:880px){ .lanes{grid-template-columns:1fr;} }
+.lane{background:var(--paper-2); border:1px solid var(--line); display:flex; flex-direction:column;}
+.lane__img{aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--line);}
+.lane__img img{width:100%; height:100%; object-fit:cover; filter:contrast(1.05);}
+.lane__body{padding:clamp(1.2rem,3vw,1.8rem); display:flex; flex-direction:column; flex:1;}
+.lane h3{font-family:var(--display); font-weight:400; font-size:1.6rem; margin:0.4rem 0 0;}
+.lane__note{color:var(--graphite); font-size:0.95rem; margin:0.6rem 0 1.4rem;}
+.tiers{list-style:none; margin:0 0 1.4rem; padding:0; display:flex; flex-direction:column; gap:0.9rem;}
+.tier{display:grid; grid-template-columns:1fr auto; gap:0.3rem 1rem; padding-bottom:0.9rem; border-bottom:1px dashed var(--line);}
+.tier:last-child{border-bottom:none; padding-bottom:0;}
+.tier__name{font-weight:600;}
+.tier__price{font-family:var(--display); font-size:1.25rem; white-space:nowrap;}
+.tier__meta{grid-column:1/-1; font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--graphite-soft);}
+.lane .btn{margin-top:auto; text-align:center;}
+
+.steps{counter-reset:step; display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(1rem,2.5vw,2rem); margin-top:clamp(2rem,5vw,3rem);}
+@media (max-width:880px){ .steps{grid-template-columns:1fr 1fr;} }
+@media (max-width:520px){ .steps{grid-template-columns:1fr;} }
+.step{counter-increment:step; padding-top:1rem; border-top:2px solid var(--ink);}
+.step::before{content:counter(step,decimal-leading-zero); font-family:var(--mono); font-size:0.7rem; letter-spacing:0.12em; color:var(--rose);}
+.step h3{font-family:var(--display); font-weight:400; font-size:1.25rem; margin:0.5rem 0 0.4rem;}
+.step p{margin:0; font-size:0.93rem; color:var(--graphite);}
+
+.order{display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:start; margin-top:clamp(2.4rem,6vw,3.6rem);}
 @media (max-width:880px){ .order{grid-template-columns:1fr;} }
 .order__aside p{color:var(--graphite);}
 .order__aside ul{padding-left:1.1rem; color:var(--graphite); font-size:0.95rem;}
 .order__aside li{margin-bottom:0.5rem;}
-
 .form{background:var(--paper-2); border:1px solid var(--line); padding:clamp(1.2rem,3vw,2rem);}
 .field{margin-bottom:1.1rem;}
-.field label{
-  display:block; font-family:var(--mono); font-size:0.68rem;
-  letter-spacing:0.1em; text-transform:uppercase; color:var(--graphite); margin-bottom:0.4rem;
-}
+.field label{display:block; font-family:var(--mono); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--graphite); margin-bottom:0.4rem;}
 .field input,.field select,.field textarea{
   width:100%; font:inherit; font-size:0.95rem; color:var(--ink);
-  background:var(--paper); border:1px solid var(--line); border-radius:2px;
-  padding:0.65rem 0.75rem;
+  background:var(--paper); border:1px solid var(--line); border-radius:2px; padding:0.65rem 0.75rem;
 }
-.field input:focus,.field select:focus,.field textarea:focus{
-  outline:2px solid var(--rose); outline-offset:1px; border-color:var(--rose);
-}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--rose); outline-offset:1px; border-color:var(--rose);}
 .field textarea{min-height:120px; resize:vertical;}
 .field__row{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
 @media (max-width:520px){ .field__row{grid-template-columns:1fr;} }
@@ -321,111 +329,65 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
 .form__status.is-shown{display:block;}
 .form__status.is-ok{color:var(--sage);}
 .form__status.is-bad{color:var(--rose);}
+[hidden]{display:none !important;}
 
-/* ---------------- guestbook ---------------- */
-.guestbook__mount{margin-top:1.5rem;}
-.guestbook__fallback{
-  border:1px dashed var(--line); padding:clamp(1.2rem,3vw,2rem);
-  background:var(--paper-2); color:var(--graphite); font-size:0.95rem;
+/* ---------------- merch / prints ---------------- */
+.prints{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem; margin-top:1.4rem;}
+.printcard{border:1px solid var(--line); background:var(--paper-2); padding:1.6rem 1.4rem; text-align:center;}
+.printcard__size{font-family:var(--display); font-size:2.4rem; line-height:1; color:var(--rose);}
+.printcard__dim{font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--graphite-soft); margin:.5rem 0 1rem;}
+.printcard__price{font-family:var(--display); font-size:1.5rem; margin:0 0 .7rem;}
+.printcard__note{font-size:.86rem; color:var(--graphite); margin:0;}
+.prints__ship{margin-top:1.6rem; font-size:.9rem; color:var(--graphite); border-top:1px solid var(--line); padding-top:1.2rem;}
+.paying{margin-top:2.4rem; border:1px solid var(--line); background:var(--paper-2); padding:1.8rem;}
+.paying h3{font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--graphite); margin:0 0 1.2rem; font-weight:600;}
+.paying__steps{margin:0; padding-left:1.2rem;}
+.paying__steps li{margin-bottom:.7rem; font-size:.92rem; line-height:1.6;}
+.paying__steps strong{font-weight:600;}
+.paying__note{margin:1.2rem 0 0; padding-top:1rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--graphite);}
+.merch__soon{border:1px dashed var(--line); padding:clamp(1.6rem,4vw,2.4rem); background:var(--paper-2); color:var(--graphite); margin-top:1rem;}
+
+/* ---------------- upcoming / contact / about ---------------- */
+.updates{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1.2rem;}
+.updates li{border-bottom:1px dashed var(--line); padding-bottom:1.2rem;}
+.updates li:last-child{border-bottom:none;}
+.updates strong{font-family:var(--display); font-weight:400; font-size:1.25rem; display:block;}
+.updates span{font-family:var(--mono); font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--graphite-soft);}
+.updates p{margin:0.4rem 0 0; color:var(--graphite);}
+.updates__empty{border:1px dashed var(--line); padding:clamp(1.6rem,4vw,2.4rem); background:var(--paper-2); color:var(--graphite);}
+
+.locked{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.9rem;}
+.locked li{
+  display:flex; align-items:center; gap:1rem;
+  border:1px solid var(--line); background:var(--paper-2);
+  padding:0.9rem 1.1rem;
 }
+.locked__icon{
+  flex:none; width:46px; height:46px; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--line); background:var(--paper); color:var(--graphite);
+}
+.locked__icon svg{width:24px; height:24px;}
+.locked__label{flex:1; min-width:0;}
+.locked__label strong{font-family:var(--display); font-weight:400; font-size:1.1rem; display:block;}
+.locked__label span{font-family:var(--mono); font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--graphite-soft);}
+.locked__lock{flex:none; width:18px; height:18px; color:var(--graphite-soft);}
+.locked__note{margin:1.4rem 0 0; font-size:0.88rem; color:var(--graphite-soft);}
 
-/* ---------------- footer ---------------- */
-.foot{border-top:1px solid var(--line); padding:2.5rem 0 3.5rem; color:var(--graphite-soft);}
-.foot__in{display:flex; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; align-items:baseline;}
-.foot a{color:var(--graphite); text-decoration:none; border-bottom:1px solid var(--line);}
-.foot a:hover{color:var(--ink); border-bottom-color:var(--rose);}
-.foot__mark{font-family:var(--display); font-size:1.1rem; color:var(--ink);}
-.foot small{font-family:var(--mono); font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase;}
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.5rem,4vw,3rem); align-items:start;}
+@media (max-width:760px){ .contact-grid{grid-template-columns:1fr;} }
+.contact-list{list-style:none; margin:0; padding:0;}
+.contact-list li{padding:0.8rem 0; border-bottom:1px solid var(--line);}
+.contact-list a{text-decoration:none; border-bottom:1px solid var(--line);}
+.contact-list a:hover{color:var(--rose); border-bottom-color:var(--rose);}
+.guestbook__fallback{border:1px dashed var(--line); padding:clamp(1.2rem,3vw,2rem); background:var(--paper-2); color:var(--graphite); font-size:0.95rem;}
+
+.about p{color:var(--graphite); max-width:62ch;}
+.about strong.edit{color:var(--rose);}
 
 .reveal{opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease;}
 .reveal.is-in{opacity:1; transform:none;}
 @media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none;} }
-
-/* A CSS display rule beats the HTML hidden attribute, so .field__row
-   (display:grid) would stay visible when hidden. This forces it. */
-
-/* ---- sticky mobile order bar ----
-   Someone arriving from TikTok is on a phone and scrolling fast. This keeps
-   the price and the order button one thumb-tap away at all times. It only
-   appears after they scroll past the hero, so it never covers the opening. */
-.mobar{
-  position:fixed; left:0; right:0; bottom:0; z-index:50;
-  display:none; align-items:center; justify-content:space-between; gap:0.8rem;
-  padding:0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
-  background:rgba(231,229,223,0.97); backdrop-filter:blur(10px);
-  border-top:1px solid var(--line);
-  transform:translateY(110%); transition:transform 0.25s ease;
-}
-.mobar.is-up{transform:none;}
-.mobar__price{line-height:1.2;}
-.mobar__price strong{font-family:var(--display); font-size:1.15rem; display:block;}
-.mobar__price span{
-  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.1em;
-  text-transform:uppercase; color:var(--graphite-soft);
-}
-.mobar .btn{padding:0.7rem 1.2rem; white-space:nowrap;}
-@media (max-width:760px){
-  .mobar{display:flex;}
-  body{padding-bottom:4.5rem;}
-}
-
-
-/* On a phone the hero drawing is tall and mostly paper, which pushed the
-   commissions and prices far down the page. Crop it to a sensible band so
-   the first screen still gets to the point. */
-@media (max-width:880px){
-  .hero .plate img{
-    max-height:52vh; width:100%; object-fit:cover; object-position:center 22%;
-  }
-}
-
-[hidden]{display:none !important;}
-
 :focus-visible{outline:2px solid var(--rose); outline-offset:2px;}
-.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
-
-/* ---- prints ---- */
-.prints{
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:1.2rem; margin-top:2.4rem;
-}
-.printcard{
-  border:1px solid var(--line); background:var(--paper-2);
-  padding:1.6rem 1.4rem; text-align:center;
-}
-.printcard__size{
-  font-family:var(--display); font-size:2.4rem; line-height:1;
-  color:var(--rose);
-}
-.printcard__dim{
-  font-family:var(--mono); font-size:.68rem; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--graphite-soft); margin:.5rem 0 1rem;
-}
-.printcard__price{
-  font-family:var(--display); font-size:1.5rem; margin:0 0 .7rem;
-}
-.printcard__note{ font-size:.86rem; color:var(--graphite); margin:0; }
-.prints__ship{
-  margin-top:1.6rem; font-size:.9rem; color:var(--graphite);
-  border-top:1px solid var(--line); padding-top:1.2rem;
-}
-
-.paying{
-  margin-top:2.4rem; border:1px solid var(--line);
-  background:var(--paper-2); padding:1.8rem;
-}
-.paying h3{
-  font-family:var(--mono); font-size:.7rem; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--graphite); margin:0 0 1.2rem;
-  font-weight:600;
-}
-.paying__steps{ margin:0; padding-left:1.2rem; }
-.paying__steps li{ margin-bottom:.7rem; font-size:.92rem; line-height:1.6; }
-.paying__steps strong{ font-weight:600; }
-.paying__note{
-  margin:1.2rem 0 0; padding-top:1rem; border-top:1px solid var(--line);
-  font-size:.85rem; color:var(--graphite);
-}
 </style>
 
 <script type="application/ld+json">
@@ -438,7 +400,7 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
   "email": "nhkrijnsen@gmail.com",
   "areaServed": { "@type": "Country", "name": "Netherlands" },
   "address": { "@type": "PostalAddress", "addressLocality": "Nijmegen", "addressCountry": "NL" },
-  "priceRange": "\u20ac25-\u20ac240",
+  "priceRange": "€25-€240",
   "makesOffer": [
     { "@type": "Offer", "name": "Pet portrait commission", "priceCurrency": "EUR", "price": "35" },
     { "@type": "Offer", "name": "Portrait commission", "priceCurrency": "EUR", "price": "40" },
@@ -449,59 +411,52 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav__in">
-    <a href="#top" class="nav__mark">Cari's <em>Alexandria</em></a>
-    <div class="nav__links">
-      <a href="#commissions">Commissions</a>
-      <a href="#work">The drawings</a>
-      <a href="#prints">Prints</a>
-      <a href="#process">How it works</a>
-      <a href="#guestbook">Guestbook</a>
-      <a href="#order" class="nav__cta">Request a drawing</a>
-    </div>
+<!-- ============================================================
+     HOME
+     ============================================================ -->
+<section class="view is-active" id="home" data-view="home">
+  <div class="home-wall" id="homeWall" aria-hidden="true">
+    <div class="home-wall__grid" id="homeWallGrid"></div>
+    <div class="home-wall__hint">tap the wall to browse it full size</div>
   </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap hero__grid">
-    <div>
+  <div class="home-hero">
+    <div class="home-hero__card">
       <p class="eyebrow">Graphite &amp; ink · drawn by hand · Nijmegen, NL</p>
       <h1>Send me a photo.<br>I'll <em>draw</em> it.</h1>
-      <p class="hero__lede">
-        Portraits of people and animals, worked in pencil and pen on paper.
-        You pick how much detail you want, send a reference photo, and I draw
-        from it. You see it in progress before anything is final.
-      </p>
-      <div class="hero__actions">
-        <a href="#order" class="btn btn--solid">Request a drawing</a>
-        <a href="#work" class="btn btn--line">Look through my sketchbooks</a>
-      </div>
-      <div class="hero__facts">
-        <div class="hero__fact"><strong>2</strong><span>Sketchbooks open</span></div>
-        <div class="hero__fact"><strong>24</strong><span>Plates online</span></div>
-        <div class="hero__fact"><strong>Pen &amp; pencil</strong><span>On paper, always</span></div>
-      </div>
+      <p>Pick a shelf below to look through the work, or use Commissions to
+        start a drawing of your own.</p>
+      <button type="button" class="home-hero__hint" id="wallHintBtn">or browse the wall behind everything</button>
     </div>
-    <figure class="plate reveal">
-      <img src="images/green-mouse-hero.jpg" width="1200" height="1500" fetchpriority="high" alt="Detailed graphite drawing of a mouse grooming itself">
-      <figcaption class="plate__cap"><span>Mouse</span><span>Graphite</span></figcaption>
-    </figure>
   </div>
-</header>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ============================================================
+     CATEGORY (one shared view, filled per card)
+     ============================================================ -->
+<section class="view" id="category" data-view="category">
+  <div class="wrap view--body">
+    <div class="view__head reveal">
+      <p class="eyebrow">Gallery</p>
+      <h1 id="categoryTitle">—</h1>
+      <p id="categorySub"></p>
+    </div>
+    <div class="gallery" id="categoryGrid"></div>
+  </div>
+</section>
 
 <!-- ============================================================
      COMMISSIONS
      >>> EDIT YOUR PRICES AND TIMES BELOW. <<<
-     Every €number and every "about X days" here is a placeholder.
-     Change them to what you actually want to charge and how long
-     you actually need.
+     Every €number and every "about X days" here is a placeholder
+     carried over from the old site — change them to what you
+     actually want to charge and how long you actually need.
      ============================================================ -->
-<section class="section" id="commissions">
-  <div class="wrap">
-    <div class="section__head reveal">
+<section class="view" id="commissions" data-view="commissions">
+  <div class="wrap view--body">
+    <div class="view__head reveal">
       <p class="eyebrow">Commissions</p>
-      <h2>Two things I draw well</h2>
+      <h1>Two things I draw well</h1>
       <p>Every drawing is made by hand from the photo you send. Price depends on how much detail and time goes into it — the lighter tiers are line and light shading, the heavier ones are fully rendered.</p>
     </div>
 
@@ -513,28 +468,12 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
           <h3>Animals &amp; pets</h3>
           <p class="lane__note">Your dog, cat, horse, bird — or any animal you like. Fur and feathers are where the detail tiers make the biggest difference.</p>
           <ul class="tiers">
-            <li class="tier">
-              <span class="tier__name">Line study</span>
-              <span class="tier__price">€35</span>
-              <span class="tier__meta">Head only · light shading · about 3 days</span>
-            </li>
-            <li class="tier">
-              <span class="tier__name">Shaded portrait</span>
-              <span class="tier__price">€70</span>
-              <span class="tier__meta">Head &amp; chest · full shading · about 1 week</span>
-            </li>
-            <li class="tier">
-              <span class="tier__name">Full render</span>
-              <span class="tier__price">€130</span>
-              <span class="tier__meta">Full body or background · about 1 week</span>
-            </li>
-            <li class="tier">
-              <span class="tier__name">Special request</span>
-              <span class="tier__price">from €220</span>
-              <span class="tier__meta">Complex fur, patterns, or several animals · about 2 weeks</span>
-            </li>
+            <li class="tier"><span class="tier__name">Line study</span><span class="tier__price">€35</span><span class="tier__meta">Head only · light shading · about 3 days</span></li>
+            <li class="tier"><span class="tier__name">Shaded portrait</span><span class="tier__price">€70</span><span class="tier__meta">Head &amp; chest · full shading · about 1 week</span></li>
+            <li class="tier"><span class="tier__name">Full render</span><span class="tier__price">€130</span><span class="tier__meta">Full body or background · about 1 week</span></li>
+            <li class="tier"><span class="tier__name">Special request</span><span class="tier__price">from €220</span><span class="tier__meta">Complex fur, patterns, or several animals · about 2 weeks</span></li>
           </ul>
-          <a href="#order" class="btn btn--line" data-prefill="Animals &amp; pets">Request an animal drawing</a>
+          <a href="#" class="btn btn--line" data-prefill="Animals &amp; pets">Request an animal drawing</a>
         </div>
       </article>
 
@@ -545,166 +484,21 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
           <h3>People &amp; portraits</h3>
           <p class="lane__note">A person, a couple, a family member, or a character out of your head. Good for gifts — send the photo and tell me the occasion.</p>
           <ul class="tiers">
-            <li class="tier">
-              <span class="tier__name">Line study</span>
-              <span class="tier__price">€40</span>
-              <span class="tier__meta">Head only · light shading · about 3 days</span>
-            </li>
-            <li class="tier">
-              <span class="tier__name">Shaded portrait</span>
-              <span class="tier__price">€80</span>
-              <span class="tier__meta">Head &amp; shoulders · full shading · about 1 week</span>
-            </li>
-            <li class="tier">
-              <span class="tier__name">Full render</span>
-              <span class="tier__price">€150</span>
-              <span class="tier__meta">Half body, two people, or background · about 1 week</span>
-            </li>
-            <li class="tier">
-              <span class="tier__name">Special request</span>
-              <span class="tier__price">from €240</span>
-              <span class="tier__meta">Group scenes or anything unusual · about 2 weeks</span>
-            </li>
+            <li class="tier"><span class="tier__name">Line study</span><span class="tier__price">€40</span><span class="tier__meta">Head only · light shading · about 3 days</span></li>
+            <li class="tier"><span class="tier__name">Shaded portrait</span><span class="tier__price">€80</span><span class="tier__meta">Head &amp; shoulders · full shading · about 1 week</span></li>
+            <li class="tier"><span class="tier__name">Full render</span><span class="tier__price">€150</span><span class="tier__meta">Half body, two people, or background · about 1 week</span></li>
+            <li class="tier"><span class="tier__name">Special request</span><span class="tier__price">from €240</span><span class="tier__meta">Group scenes or anything unusual · about 2 weeks</span></li>
           </ul>
-          <a href="#order" class="btn btn--line" data-prefill="People &amp; portraits">Request a portrait</a>
+          <a href="#" class="btn btn--line" data-prefill="People &amp; portraits">Request a portrait</a>
         </div>
       </article>
     </div>
-  </div>
-</section>
 
-<section class="section" id="process">
-  <div class="wrap">
-    <div class="section__head reveal">
-      <p class="eyebrow">How it works</p>
-      <h2>Four steps, no surprises</h2>
-    </div>
     <div class="steps">
-      <div class="step reveal">
-        <h3>You send a photo</h3>
-        <p>Fill in the form below with your reference photo and what you have in mind. Clear, well-lit photos make the best drawings.</p>
-      </div>
-      <div class="step reveal">
-        <h3>I confirm the price</h3>
-        <p>I reply with the tier that fits, the final price, and when I can have it done. Nothing starts until you say yes.</p>
-      </div>
-      <div class="step reveal">
-        <h3>You see it in progress</h3>
-        <p>I send a photo of the drawing partway through. If something's off, that's the moment to tell me and I'll fix it.</p>
-      </div>
-      <div class="step reveal">
-        <h3>You get the drawing</h3>
-        <p>A high-resolution scan by email, and the original on paper posted to you if you want it.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="work">
-  <div class="wrap">
-    <div class="section__head reveal">
-      <p class="eyebrow">The drawings</p>
-      <h2>Take a book off the shelf</h2>
-      <p>These are my actual sketchbooks, photographed page by page. Nothing here is cleaned up or digital — it's what the paper looks like. Click a book to open it.</p>
-    </div>
-
-    <div class="shelf">
-      <button class="book reveal" data-book="pink-book" style="--spine:#A8636B;">
-        <span class="book__cover"><img src="images/pink-cover-thumb.jpg" loading="lazy" width="520" height="650" alt="Cover of the pink sketchbook"></span>
-        <span class="book__meta"><strong>The Pink Book</strong><span>13 plates · pen &amp; pencil</span></span>
-      </button>
-
-      <button class="book reveal" data-book="green-book" style="--spine:#7C8A70;">
-        <span class="book__cover"><img src="images/green-cover-thumb.jpg" loading="lazy" width="520" height="650" alt="Cover of the green sketchbook"></span>
-        <span class="book__meta"><strong>The Green Book</strong><span>11 plates · graphite</span></span>
-      </button>
-
-      <!-- Room for the next sketchbook. When you photograph one, copy a
-           <button class="book" data-book="your-slug"> above and add a
-           matching entry to the BOOKS object in the script. -->
-      <div class="book book--soon reveal">
-        <span class="book__cover"><span>Not yet<br>photographed</span></span>
-        <span class="book__meta"><strong>Book three</strong><span>Coming</span></span>
-      </div>
-    </div>
-
-    <div class="opened" id="opened" aria-live="polite">
-      <div class="opened__bar">
-        <div>
-          <h3 data-opened-title>Book</h3>
-          <p class="eyebrow" data-opened-sub>—</p>
-        </div>
-        <button class="opened__close" data-opened-close>Close book</button>
-      </div>
-      <div class="plates" data-plates></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="prints">
-  <div class="wrap">
-    <div class="section__head reveal">
-      <p class="eyebrow">Prints</p>
-      <h2>Take a drawing home</h2>
-      <p>Drawings from the sketchbooks, printed properly on heavy paper. Each one
-         is printed after you order it, signed on the back, and posted flat.
-         Nothing is mass produced &mdash; if you want one, I make one.</p>
-    </div>
-
-    <div class="prints">
-      <!-- >>> EDIT: prices below. Get a quote from your print shop first,
-           then set these so each sale clears at least three times the cost. -->
-      <div class="printcard reveal">
-        <div class="printcard__size">A4</div>
-        <p class="printcard__dim">21 &times; 29.7 cm</p>
-        <p class="printcard__price">&euro;25</p>
-        <p class="printcard__note">Fits a standard frame. Posted flat in a board envelope.</p>
-      </div>
-      <div class="printcard reveal">
-        <div class="printcard__size">A3</div>
-        <p class="printcard__dim">29.7 &times; 42 cm</p>
-        <p class="printcard__price">&euro;40</p>
-        <p class="printcard__note">The one to pick if the drawing has fine detail.</p>
-      </div>
-      <div class="printcard reveal">
-        <div class="printcard__size">Two or more</div>
-        <p class="printcard__dim">any sizes</p>
-        <p class="printcard__price">&minus;15%</p>
-        <p class="printcard__note">Posted together, so you only pay postage once.</p>
-      </div>
-    </div>
-
-    <p class="prints__ship reveal">
-      Postage &euro;4.95 within the Netherlands, &euro;9.95 elsewhere in Europe.
-      Tell me which drawing you want in the form below &mdash; every plate in the
-      sketchbooks is available.
-    </p>
-
-    <div class="paying reveal">
-      <h3>How paying works</h3>
-      <ol class="paying__steps">
-        <li><strong>You send the form.</strong> Nothing is charged and you are not
-            committed to anything yet.</li>
-        <li><strong>I reply with the exact price</strong> including postage, and a
-            date. If it is a commission I confirm what I can do before you pay.</li>
-        <li><strong>You pay by Tikkie or bank transfer.</strong> I send you a link;
-            it opens in your own banking app. Prints are paid in full. Commissions
-            are half up front, half when you have seen the finished drawing.</li>
-        <li><strong>It goes in the post</strong>, and I send you the tracking code.</li>
-      </ol>
-      <p class="paying__note">
-        No account needed, no card details go anywhere near this website. If a
-        commission goes wrong at my end before I start, you get the deposit back.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="order">
-  <div class="wrap">
-    <div class="section__head reveal">
-      <p class="eyebrow">Request a drawing</p>
-      <h2>Tell me what you'd like drawn</h2>
+      <div class="step reveal"><h3>You send a photo</h3><p>Fill in the form below with your reference photo and what you have in mind. Clear, well-lit photos make the best drawings.</p></div>
+      <div class="step reveal"><h3>I confirm the price</h3><p>I reply with the tier that fits, the final price, and when I can have it done. Nothing starts until you say yes.</p></div>
+      <div class="step reveal"><h3>You see it in progress</h3><p>I send a photo of the drawing partway through. If something's off, that's the moment to tell me and I'll fix it.</p></div>
+      <div class="step reveal"><h3>You get the drawing</h3><p>A high-resolution scan by email, and the original on paper posted to you if you want it.</p></div>
     </div>
 
     <div class="order">
@@ -724,22 +518,12 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
            1. Make a free account at https://formspree.io
            2. Create a form; it gives you an endpoint URL
            3. Paste that URL into action="" below, replacing this one
-           Until you do, the form falls back to opening the visitor's
-           email app addressed to you. Replace every
-           nhkrijnsen@gmail.com in this file too.
            ============================================================ -->
       <form class="form reveal" action="https://formspree.io/f/xvkowgvz" method="POST" enctype="multipart/form-data" data-order-form>
         <div class="field__row">
-          <div class="field">
-            <label for="f-name">Your name</label>
-            <input id="f-name" name="name" type="text" required autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="f-email">Your email</label>
-            <input id="f-email" name="email" type="email" required autocomplete="email">
-          </div>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
+          <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
         </div>
-
         <div class="field__row">
           <div class="field">
             <label for="f-subject">What should I draw?</label>
@@ -753,55 +537,32 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
           <div class="field" data-commission-only>
             <label for="f-tier">Detail level</label>
             <select id="f-tier" name="tier">
-              <option>Line study</option>
-              <option>Shaded portrait</option>
-              <option>Full render</option>
-              <option>Special request</option>
-              <option>Not sure — advise me</option>
+              <option>Line study</option><option>Shaded portrait</option><option>Full render</option>
+              <option>Special request</option><option>Not sure — advise me</option>
             </select>
           </div>
         </div>
-
         <div class="field" data-print-only hidden>
           <label for="f-plate">Which drawing?</label>
           <select id="f-plate" name="plate"></select>
         </div>
-
         <div class="field__row" data-print-only hidden>
-          <div class="field">
-            <label for="f-size">Print size</label>
-            <select id="f-size" name="print_size">
-              <option>A4 — €25</option>
-              <option>A3 — €40</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-qty">How many</label>
-            <select id="f-qty" name="quantity">
-              <option>1</option><option>2</option><option>3</option>
-              <option>4</option><option>5 or more</option>
-            </select>
-          </div>
+          <div class="field"><label for="f-size">Print size</label><select id="f-size" name="print_size"><option>A4 — €25</option><option>A3 — €40</option></select></div>
+          <div class="field"><label for="f-qty">How many</label><select id="f-qty" name="quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
         </div>
-
-        <!-- Upload field is disabled: Formspree's free plan rejects file
-             uploads, and a submission carrying one fails silently. Re-enable
-             by removing hidden/disabled once on a paid plan. -->
+        <!-- Upload field disabled: Formspree's free plan rejects file uploads. -->
         <div class="field" hidden>
           <label for="f-file">Upload your reference photo</label>
           <input id="f-file" name="attachment" type="file" accept="image/*" multiple disabled data-keep-disabled>
         </div>
-
         <div class="field" data-commission-only>
           <label for="f-photo">Link to your reference photo</label>
           <input id="f-photo" name="reference_link" type="url" placeholder="Google Drive, Dropbox, WeTransfer…">
         </div>
-
         <div class="field">
           <label for="f-brief">What you have in mind</label>
           <textarea id="f-brief" name="brief" placeholder="Who or what is in the photo, whether it's a gift, any deadline, anything you want emphasised."></textarea>
         </div>
-
         <button type="submit" class="btn btn--solid">Send request</button>
         <p class="form__note">I read everything and reply myself, usually within a couple of days.</p>
         <p class="form__status" data-form-status role="status"></p>
@@ -810,195 +571,389 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
   </div>
 </section>
 
-<section class="section" id="guestbook">
-  <div class="wrap">
-    <div class="section__head reveal">
-      <p class="eyebrow">Guestbook</p>
-      <h2>Leave a note</h2>
-      <p>Thoughts on the drawings, requests, or just say hello.</p>
+<!-- ============================================================
+     MERCH — prints of existing work. Add real products here
+     when there are more than prints to sell.
+     >>> EDIT: prices below once you've quoted a print shop. <<<
+     ============================================================ -->
+<section class="view" id="merch" data-view="merch">
+  <div class="wrap view--body">
+    <div class="view__head reveal">
+      <p class="eyebrow">Merch</p>
+      <h1>Take a drawing home</h1>
+      <p>Drawings from the gallery, printed properly on heavy paper. Each one is printed after you order it, signed on the back, and posted flat. Nothing is mass produced — if you want one, I make one.</p>
     </div>
 
-    <!-- ============================================================
-         >>> TO TURN ON COMMENTS (free, works on GitHub Pages): <<<
-         1. In your repo Settings, turn on Discussions
-         2. Go to https://giscus.app and enter carinatuur-jpg/cari-alexandria
-         3. It generates a <script> tag — paste it inside the div below
-            and delete the .guestbook__fallback paragraph.
-         ============================================================ -->
-    <div class="guestbook__mount reveal">
-      <div class="guestbook__fallback">
-        Comments aren't switched on yet. Until they are, send anything you'd
-        like to say through the request form above — it reaches me the same way.
+    <div class="prints">
+      <div class="printcard reveal"><div class="printcard__size">A4</div><p class="printcard__dim">21 &times; 29.7 cm</p><p class="printcard__price">&euro;25</p><p class="printcard__note">Fits a standard frame. Posted flat in a board envelope.</p></div>
+      <div class="printcard reveal"><div class="printcard__size">A3</div><p class="printcard__dim">29.7 &times; 42 cm</p><p class="printcard__price">&euro;40</p><p class="printcard__note">The one to pick if the drawing has fine detail.</p></div>
+      <div class="printcard reveal"><div class="printcard__size">Two or more</div><p class="printcard__dim">any sizes</p><p class="printcard__price">&minus;15%</p><p class="printcard__note">Posted together, so you only pay postage once.</p></div>
+    </div>
+
+    <p class="prints__ship reveal">Postage &euro;4.95 within the Netherlands, &euro;9.95 elsewhere in Europe. Say which drawing you want when you request one — every piece in the gallery is available as a print.</p>
+
+    <a href="#" class="btn btn--solid reveal" data-goto="commissions" data-prefill-print="1" style="margin-top:1.6rem;">Request a print</a>
+
+    <div class="merch__soon reveal">
+      <strong style="font-family:var(--display); font-size:1.1rem; display:block; margin-bottom:0.4rem; color:var(--ink);">More on the way</strong>
+      Nothing else is listed yet — this is the place for stickers, postcards, or anything else that comes out of the 3D and pixel art work later.
+    </div>
+
+    <div class="paying reveal">
+      <h3>How paying works</h3>
+      <ol class="paying__steps">
+        <li><strong>You send the form.</strong> Nothing is charged and you are not committed to anything yet.</li>
+        <li><strong>I reply with the exact price</strong> including postage, and a date. If it is a commission I confirm what I can do before you pay.</li>
+        <li><strong>You pay by Tikkie or bank transfer.</strong> I send you a link; it opens in your own banking app. Prints are paid in full. Commissions are half up front, half when you have seen the finished drawing.</li>
+        <li><strong>It goes in the post</strong>, and I send you the tracking code.</li>
+      </ol>
+      <p class="paying__note">No account needed, no card details go anywhere near this website. If a commission goes wrong at my end before I start, you get the deposit back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     UPCOMING PROJECTS — public-facing only. Not the place for
+     anything you wouldn't want a stranger reading.
+     ============================================================ -->
+<section class="view" id="upcoming" data-view="upcoming">
+  <div class="wrap view--body">
+    <div class="view__head reveal">
+      <p class="eyebrow">Upcoming</p>
+      <h1>What's next</h1>
+      <p>A short, public list — new sketchbooks, new categories going live, anything worth watching for.</p>
+    </div>
+
+    <ul class="locked reveal">
+      <li>
+        <span class="locked__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9 9 9 0 0 1 0-18z" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.3" fill="var(--paper-2)"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor"/></svg>
+        </span>
+        <span class="locked__label"><strong>Psychosis Part I</strong><span>Comic book</span></span>
+        <svg class="locked__lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </li>
+      <li>
+        <span class="locked__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 10.5c.4-.6.9-.6 1.3 0M14.7 10.5c.4-.6.9-.6 1.3 0" stroke-linecap="round"/><path d="M8.5 15.5c1.8 1.2 5.2 1.2 7 0" stroke-linecap="round"/></svg>
+        </span>
+        <span class="locked__label"><strong>Care</strong><span>Game</span></span>
+        <svg class="locked__lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </li>
+      <li>
+        <span class="locked__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 5.5c-1.6-1-3.8-1.4-6.5-1.2v13c2.7-.2 4.9.2 6.5 1.2V5.5z"/><path d="M12 5.5c1.6-1 3.8-1.4 6.5-1.2v13c-2.7-.2-4.9.2-6.5 1.2V5.5z"/></svg>
+        </span>
+        <span class="locked__label"><strong>How to Be Human</strong><span>Book</span></span>
+        <svg class="locked__lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </li>
+    </ul>
+    <p class="locked__note reveal">These are real, in progress — just not far enough along to talk about yet.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT + SOCIALS
+     ============================================================ -->
+<section class="view" id="contact" data-view="contact">
+  <div class="wrap view--body">
+    <div class="view__head reveal">
+      <p class="eyebrow">Contact</p>
+      <h1>Get in touch</h1>
+      <p>Fastest way in is the commission request form — but any of these work.</p>
+    </div>
+    <div class="contact-grid">
+      <ul class="contact-list reveal">
+        <li><a href="mailto:nhkrijnsen@gmail.com">nhkrijnsen@gmail.com</a></li>
+        <li><a href="https://ca595.artstation.com" target="_blank" rel="noopener">ArtStation — ca595.artstation.com</a></li>
+        <li><a href="https://sketchfab.com/ca595" target="_blank" rel="noopener">Sketchfab — sketchfab.com/ca595</a></li>
+        <li><a href="https://www.deviantart.com/ca595" target="_blank" rel="noopener">DeviantArt — deviantart.com/ca595</a></li>
+        <!-- >>> EDIT: replace # below with your actual Instagram handle. -->
+        <li><a href="#" style="color:var(--rose);">Instagram — add your handle here</a></li>
+      </ul>
+      <div class="reveal">
+        <p class="eyebrow" style="margin-bottom:0.8rem;">Guestbook</p>
+        <!-- ============================================================
+             >>> TO TURN ON COMMENTS (free, works on GitHub Pages): <<<
+             1. In your repo Settings, turn on Discussions
+             2. Go to https://giscus.app and enter carinatuur-jpg/cari-alexandria
+             3. It generates a <script> tag — paste it inside the div below
+                and delete the .guestbook__fallback paragraph.
+             ============================================================ -->
+        <div class="guestbook__fallback">
+          Comments aren't switched on yet. Until they are, send anything you'd like to say through the request form — it reaches me the same way.
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <div>
-      <div class="foot__mark">Cari's Alexandria</div>
-      <small>Drawings by hand · Nijmegen, Netherlands</small>
+<!-- ============================================================
+     ABOUT ME
+     ============================================================ -->
+<section class="view" id="about" data-view="about">
+  <div class="wrap view--body about">
+    <div class="view__head reveal">
+      <p class="eyebrow">About</p>
+      <h1>About me</h1>
     </div>
-    <div>
-      <small><a href="#order">Request a drawing</a> · <a href="mailto:nhkrijnsen@gmail.com">Email</a></small>
+    <div class="reveal">
+      <p><strong class="edit">Edit me:</strong> a short paragraph on how you work — pencil and ink on paper for now, why you draw from photos, what you're training toward. Two or three sentences is plenty.</p>
+      <p>Based in Nijmegen, the Netherlands. Drawings are made by hand, then scanned — nothing here is digitally touched up.</p>
     </div>
   </div>
-</footer>
+</section>
 
-
-<div class="mobar" id="mobar">
-  <div class="mobar__price">
-    <strong>From &euro;35</strong>
-    <span>Drawings &middot; prints from &euro;25</span>
-  </div>
-  <a href="#order" class="btn btn--solid">Order</a>
+<!-- ============================================================
+     WALL MODE — full-screen version of the background wall
+     ============================================================ -->
+<div class="wallmode" id="wallMode">
+  <p class="wallmode__head">The wall &middot; tap a drawing to open it &middot; tap Home to leave</p>
+  <div class="wallmode__grid" id="wallModeGrid"></div>
 </div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Drawing viewer">
-  <div class="lb__top">
-    <span data-lb-count>—</span>
-    <button data-lb-close>Close</button>
+<!-- ============================================================
+     FULLSCREEN PIECE VIEWER — used by category pages and the wall
+     ============================================================ -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Drawing viewer">
+  <div class="viewer__top">
+    <span data-viewer-count>—</span>
+    <button data-viewer-close>Close</button>
   </div>
-  <div class="lb__stage">
-    <button class="lb__nav" data-lb-prev aria-label="Previous drawing">‹</button>
-    <img data-lb-img src="" alt="">
-    <button class="lb__nav" data-lb-next aria-label="Next drawing">›</button>
+  <div class="viewer__stage">
+    <button class="viewer__nav" data-viewer-prev aria-label="Previous drawing">‹</button>
+    <img data-viewer-img src="" alt="">
+    <button class="viewer__nav" data-viewer-next aria-label="Next drawing">›</button>
   </div>
-  <div class="lb__cap">
-    <strong data-lb-title>—</strong>
-    <span data-lb-sub>—</span>
+  <div class="viewer__cap">
+    <strong data-viewer-title>—</strong>
+    <span class="viewer__meta" data-viewer-meta>—</span>
+    <p data-viewer-desc></p>
   </div>
 </div>
+
+<!-- ============================================================
+     DOCK — always present. Home always gets you back here.
+     ============================================================ -->
+<nav class="dock">
+  <div class="dock__side dock__side--left">
+    <button class="dock__btn" data-goto="home" data-short="Art">My <span>Art</span></button>
+    <button class="dock__btn" data-goto="commissions" data-short="Comm.">Commi<span>ssions</span></button>
+    <button class="dock__btn" data-goto="merch" data-short="Merch">Merch</button>
+  </div>
+  <button class="dock__home" data-goto="home" aria-label="Home">Home</button>
+  <div class="dock__side dock__side--right">
+    <button class="dock__btn" data-goto="upcoming" data-short="Next">Upco<span>ming</span></button>
+    <button class="dock__btn" data-goto="contact" data-short="Contact">Cont<span>act</span></button>
+    <button class="dock__btn" data-goto="about" data-short="About">About</button>
+  </div>
+</nav>
 
 <script>
 (function(){
   "use strict";
 
   /* ============================================================
-     THE BOOKS
-     To add a sketchbook: put the photos in images/<slug>/ and
-     cropped copies in images/<slug>/thumbs/, add a block here,
-     then add a matching button to the shelf above.
+     THE CATEGORIES
+     To add a picture: find the category below and add one line to
+     its `pieces` array. Only `img` is required — title, medium,
+     date and description are all optional and can be left as ''.
+     Thumbnails: if you don't have a separate cropped thumb, just
+     repeat the same path for both `img` and `thumb`.
      ============================================================ */
-  var BOOKS = {
-    'pink-book': {
-      title: 'The Pink Book',
-      sub: 'Pen &amp; pencil · character studies and anatomy practice',
-      prefix: 'images/pink-',
-      plates: [
-        ['bomber','Bomber','Ink'],
-        ['ogre','Ogre heads','Ink'],
-        ['hulk-anatomy','Anatomy study','Pencil'],
-        ['sharks-and-crocodiles','Sharks and crocodiles','Ink'],
-        ['portrait-1','Portrait','Pencil'],
-        ['wilbert','Wilbert','Pencil'],
-        ['tree','Tree','Pencil'],
-        ['leaf','Leaf, both sides','Pencil'],
-        ['light-work','Light study','Pencil'],
-        ['light-work-2','Light study II','Pencil'],
-        ['sketch-1','Sketchbook page','Mixed'],
-        ['sketch-4','Sketchbook page','Mixed'],
-        ['sketch-5','Sketchbook page','Mixed']
+  var CATEGORIES = {
+    portraits: {
+      label: 'Portraits',
+      pieces: [
+        { img:'images/pink-portrait-1.jpg',        thumb:'images/pink-portrait-1-thumb.jpg',        title:'Portrait',                    medium:'Pencil',   date:'', description:'' },
+        { img:'images/pink-wilbert.jpg',           thumb:'images/pink-wilbert-thumb.jpg',           title:'Wilbert',                     medium:'Pencil',   date:'', description:'' },
+        { img:'images/pink-hulk-anatomy.jpg',      thumb:'images/pink-hulk-anatomy-thumb.jpg',      title:'Anatomy study',               medium:'Pencil',   date:'', description:'' },
+        { img:'images/pink-ogre.jpg',               thumb:'images/pink-ogre-thumb.jpg',              title:'Ogre heads',                  medium:'Ink',      date:'', description:'' },
+        { img:'images/green-seated-man-heads.jpg', thumb:'images/green-seated-man-heads-thumb.jpg', title:'Seated man, head studies',    medium:'Pencil',   date:'', description:'' },
+        { img:'images/green-ink-head-studies.jpg', thumb:'images/green-ink-head-studies-thumb.jpg', title:'Head studies',                medium:'Ink',      date:'', description:'' },
+        { img:'images/green-heads-and-skull.jpg',  thumb:'images/green-heads-and-skull-thumb.jpg',  title:'Heads and skull',             medium:'Charcoal', date:'', description:'' },
+        { img:'images/green-seated-poses.jpg',     thumb:'images/green-seated-poses-thumb.jpg',     title:'Seated figures',              medium:'Pencil',   date:'', description:'' },
+        { img:'images/green-perspective-figures.jpg', thumb:'images/green-perspective-figures-thumb.jpg', title:'Figures in perspective', medium:'Pencil', date:'', description:'' },
+        { img:'images/green-figure-and-cube.jpg',  thumb:'images/green-figure-and-cube-thumb.jpg',  title:'Figure and cube',             medium:'Pencil',   date:'', description:'' }
       ]
     },
-    'green-book': {
-      title: 'The Green Book',
-      sub: 'Graphite · animals, figures and perspective',
-      prefix: 'images/green-',
-      plates: [
-        ['chimp','Chimpanzee','Graphite'],
-        ['mouse','Mouse','Graphite'],
-        ['wolf','Wolf','Graphite'],
-        ['gosling','Gosling','Graphite'],
-        ['mountain-landscape','Mountain tops','Graphite'],
-        ['seated-poses','Seated figures','Pencil'],
-        ['figure-and-cube','Figure and cube','Pencil'],
-        ['perspective-figures','Figures in perspective','Pencil'],
-        ['seated-man-heads','Seated man, head studies','Pencil'],
-        ['ink-head-studies','Head studies','Ink'],
-        ['heads-and-skull','Heads and skull','Charcoal']
+    animals: {
+      label: 'Animal Drawings',
+      pieces: [
+        { img:'images/green-chimp.jpg',   thumb:'images/green-chimp-thumb.jpg',   title:'Chimpanzee', medium:'Graphite', date:'', description:'' },
+        { img:'images/green-mouse.jpg',   thumb:'images/green-mouse-thumb.jpg',   title:'Mouse',       medium:'Graphite', date:'', description:'' },
+        { img:'images/green-wolf.jpg',    thumb:'images/green-wolf-thumb.jpg',    title:'Wolf',        medium:'Graphite', date:'', description:'' },
+        { img:'images/green-gosling.jpg', thumb:'images/green-gosling-thumb.jpg', title:'Gosling',     medium:'Graphite', date:'', description:'' },
+        { img:'images/pink-sharks-and-crocodiles.jpg', thumb:'images/pink-sharks-and-crocodiles-thumb.jpg', title:'Sharks and crocodiles', medium:'Ink', date:'', description:'' }
       ]
-    }
+    },
+    /* Empty for now — add pieces the same way once there's work to show. */
+    threed:    { label:'3D',         pieces: [] },
+    digital2d: { label:'Digital 2D', pieces: [] },
+    pixelart:  { label:'Pixel Art',  pieces: [] }
   };
+  var CATEGORY_ORDER = ['portraits','animals','threed','digital2d','pixelart'];
 
   var $  = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
-  /* ---------- open a book ---------- */
-  var opened   = $('#opened');
-  var platesEl = $('[data-plates]');
-  var current  = { key:null, plates:[] };
-
-  function openBook(key){
-    var book = BOOKS[key];
-    if(!book) return;
-    current.key = key;
-    current.plates = book.plates.map(function(p){
-      return {
-        full:   book.prefix + p[0] + '.jpg',
-        thumb:  book.prefix + p[0] + '-thumb.jpg',
-        title:  p[1],
-        medium: p[2],
-        book:   book.title
-      };
+  function allPieces(){
+    var out = [];
+    CATEGORY_ORDER.forEach(function(slug){
+      CATEGORIES[slug].pieces.forEach(function(p){ out.push(p); });
     });
-
-    $('[data-opened-title]').textContent = book.title;
-    $('[data-opened-sub]').innerHTML = book.sub;
-
-    platesEl.innerHTML = '';
-    current.plates.forEach(function(p, i){
-      var b = document.createElement('button');
-      b.className = 'plate-btn';
-      b.type = 'button';
-      b.innerHTML =
-        '<img src="' + p.thumb + '" loading="lazy" width="520" height="650" alt="' + p.title.replace(/"/g,'&quot;') + '">' +
-        '<span class="plate-btn__cap"><b>' + p.title + '</b><span>' + p.medium + '</span></span>';
-      b.addEventListener('click', function(){ openLb(i); });
-      platesEl.appendChild(b);
-    });
-
-    opened.classList.add('is-open');
-    opened.scrollIntoView({ behavior:'smooth', block:'start' });
+    return out;
   }
 
-  $$('[data-book]').forEach(function(btn){
-    btn.addEventListener('click', function(){ openBook(btn.getAttribute('data-book')); });
-  });
-  $('[data-opened-close]').addEventListener('click', function(){
-    opened.classList.remove('is-open');
-    $('#work').scrollIntoView({ behavior:'smooth', block:'start' });
+  /* ---------- view switching ---------- */
+  var views = $$('.view');
+  function showView(name){
+    views.forEach(function(v){ v.classList.toggle('is-active', v.getAttribute('data-view') === name); });
+    $$('.dock__btn').forEach(function(b){ b.classList.toggle('is-current', b.getAttribute('data-goto') === name); });
+    closeWall();
+    window.scrollTo({ top:0, behavior:'auto' });
+    revealNow();
+  }
+
+  $$('[data-goto]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      var target = el.getAttribute('data-goto');
+      showView(target);
+      if(el.hasAttribute('data-prefill-print')){
+        var sel = $('#f-subject');
+        $$('option', sel).forEach(function(o){
+          if(o.textContent.indexOf('print') !== -1){ sel.value = o.value || o.textContent; sel.dispatchEvent(new Event('change')); }
+        });
+      }
+    });
   });
 
-  /* ---------- lightbox ---------- */
-  var lb = $('#lb'), lbImg = $('[data-lb-img]'), idx = 0;
+  /* ---------- home: cards ---------- */
+  (function(){
+    var wrap = $('#cards');
+    CATEGORY_ORDER.forEach(function(slug){
+      var cat = CATEGORIES[slug];
+      var has = cat.pieces.length > 0;
+      var btn = document.createElement('button');
+      btn.className = 'card' + (has ? '' : ' card--empty');
+      btn.type = 'button';
+      btn.innerHTML =
+        (has
+          ? '<div class="card__thumb"><img src="' + cat.pieces[0].thumb + '" loading="lazy" alt="' + cat.label + '"></div>'
+          : '<div class="card__thumb"><span>Coming soon</span></div>'
+        ) +
+        '<div class="card__meta"><strong>' + cat.label + '</strong><span>' + cat.pieces.length + ' plate' + (cat.pieces.length === 1 ? '' : 's') + '</span></div>';
+      btn.addEventListener('click', function(){ openCategory(slug); });
+      wrap.appendChild(btn);
+    });
+  })();
 
-  function paint(){
-    var p = current.plates[idx];
+  /* ---------- category view ---------- */
+  function openCategory(slug){
+    var cat = CATEGORIES[slug];
+    $('#categoryTitle').textContent = cat.label;
+    $('#categorySub').textContent = cat.pieces.length
+      ? cat.pieces.length + ' plate' + (cat.pieces.length === 1 ? '' : 's') + ' — tap one to see it full size.'
+      : 'Nothing here yet — check back soon.';
+    var grid = $('#categoryGrid');
+    grid.innerHTML = '';
+    if(!cat.pieces.length){
+      var empty = document.createElement('div');
+      empty.className = 'gallery__empty';
+      empty.innerHTML = '<strong>Coming soon</strong>This category is set up and ready — plates just haven’t been added yet.';
+      grid.appendChild(empty);
+    } else {
+      cat.pieces.forEach(function(p, i){
+        var b = document.createElement('button');
+        b.className = 'plate-btn';
+        b.type = 'button';
+        b.innerHTML =
+          '<img src="' + p.thumb + '" loading="lazy" alt="' + (p.title || cat.label).replace(/"/g,'&quot;') + '">' +
+          '<span class="plate-btn__cap"><b>' + (p.title || cat.label) + '</b><span>' + (p.medium || '') + '</span></span>';
+        b.addEventListener('click', function(){ openViewer(cat.pieces, i); });
+        grid.appendChild(b);
+      });
+    }
+    showView('category');
+  }
+
+  /* ---------- fullscreen piece viewer ---------- */
+  var viewer = $('#viewer'), viewerImg = $('[data-viewer-img]');
+  var viewerSet = [], viewerIdx = 0;
+
+  function paintViewer(){
+    var p = viewerSet[viewerIdx];
     if(!p) return;
-    lbImg.src = p.full;
-    lbImg.alt = p.title;
-    $('[data-lb-title]').textContent = p.title;
-    $('[data-lb-sub]').textContent = p.medium + ' · ' + p.book;
-    $('[data-lb-count]').textContent = 'Plate ' + (idx + 1) + ' of ' + current.plates.length;
+    viewerImg.src = p.img;
+    viewerImg.alt = p.title || '';
+    $('[data-viewer-title]').textContent = p.title || 'Untitled';
+    var metaBits = [];
+    if(p.medium) metaBits.push(p.medium);
+    if(p.date) metaBits.push(p.date);
+    $('[data-viewer-meta]').textContent = metaBits.join(' · ') || '—';
+    var descEl = $('[data-viewer-desc]');
+    descEl.textContent = p.description || '';
+    descEl.style.display = p.description ? 'block' : 'none';
+    $('[data-viewer-count]').textContent = (viewerIdx + 1) + ' of ' + viewerSet.length;
   }
-  function openLb(i){ idx = i; paint(); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; }
-  function closeLb(){ lb.classList.remove('is-open'); document.body.style.overflow = ''; }
-  function step(n){ idx = (idx + n + current.plates.length) % current.plates.length; paint(); }
+  function openViewer(set, i){
+    viewerSet = set; viewerIdx = i; paintViewer();
+    viewer.classList.add('is-open'); document.body.style.overflow = 'hidden';
+  }
+  function closeViewer(){ viewer.classList.remove('is-open'); document.body.style.overflow = ''; }
+  function stepViewer(n){ viewerIdx = (viewerIdx + n + viewerSet.length) % viewerSet.length; paintViewer(); }
 
-  $('[data-lb-close]').addEventListener('click', closeLb);
-  $('[data-lb-prev]').addEventListener('click', function(){ step(-1); });
-  $('[data-lb-next]').addEventListener('click', function(){ step(1); });
-  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  $('[data-viewer-close]').addEventListener('click', closeViewer);
+  $('[data-viewer-prev]').addEventListener('click', function(){ stepViewer(-1); });
+  $('[data-viewer-next]').addEventListener('click', function(){ stepViewer(1); });
+  viewer.addEventListener('click', function(e){ if(e.target === viewer) closeViewer(); });
   document.addEventListener('keydown', function(e){
-    if(!lb.classList.contains('is-open')) return;
-    if(e.key === 'Escape')     closeLb();
-    if(e.key === 'ArrowLeft')  step(-1);
-    if(e.key === 'ArrowRight') step(1);
+    if(viewer.classList.contains('is-open')){
+      if(e.key === 'Escape')     closeViewer();
+      if(e.key === 'ArrowLeft')  stepViewer(-1);
+      if(e.key === 'ArrowRight') stepViewer(1);
+    }
+    if(e.key === 'Escape' && document.body.classList.contains('wall-open')) closeWall();
   });
 
-  /* ---------- prefill the form when a lane button is used ---------- */
+  /* ---------- background wall + wall mode ---------- */
+  var wallPieces = allPieces();
+
+  (function(){
+    var grid = $('#homeWallGrid');
+    // repeat the set a couple of times so the wallpaper tiles nicely
+    var tiles = wallPieces.concat(wallPieces).concat(wallPieces);
+    tiles.forEach(function(p){
+      var img = document.createElement('img');
+      img.src = p.thumb; img.loading = 'lazy'; img.alt = '';
+      grid.appendChild(img);
+    });
+    $('#homeWall').addEventListener('click', openWall);
+    $('#wallHintBtn').addEventListener('click', openWall);
+  })();
+
+  (function(){
+    var grid = $('#wallModeGrid');
+    wallPieces.forEach(function(p, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<img src="' + p.thumb + '" loading="lazy" alt="' + (p.title||'').replace(/"/g,'&quot;') + '">';
+      b.addEventListener('click', function(){ openViewer(wallPieces, i); });
+      grid.appendChild(b);
+    });
+  })();
+
+  function openWall(){
+    document.body.classList.add('wall-open');
+    $('#wallMode').classList.add('is-open');
+  }
+  function closeWall(){
+    document.body.classList.remove('wall-open');
+    $('#wallMode').classList.remove('is-open');
+  }
+  // Home button always exits wall mode too, since it already routes to showView('home').
+
+  /* ---------- prefill the form from lane buttons ---------- */
   $$('[data-prefill]').forEach(function(a){
     a.addEventListener('click', function(){
       var want = a.getAttribute('data-prefill').replace(/&amp;/g,'&');
@@ -1009,24 +964,20 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
     });
   });
 
-  /* ---------- order form ---------- */
-
-  /* ---------- print orders ----------------------------------------------
-     The drawing list is built from the same BOOKS object the shelf uses, so
-     photographing a new sketchbook adds its plates here automatically.       */
+  /* ---------- order form: plate dropdown + print/commission toggle ---------- */
   (function(){
     var subject = $('#f-subject');
     var plate   = $('#f-plate');
     if(!subject || !plate) return;
 
-    // fill the drawing dropdown from every book
-    Object.keys(BOOKS).forEach(function(slug){
-      var book = BOOKS[slug];
+    CATEGORY_ORDER.forEach(function(slug){
+      var cat = CATEGORIES[slug];
+      if(!cat.pieces.length) return;
       var group = document.createElement('optgroup');
-      group.label = book.title;
-      book.plates.forEach(function(p){
+      group.label = cat.label;
+      cat.pieces.forEach(function(p){
         var o = document.createElement('option');
-        o.textContent = p[1] + ' — ' + book.title;
+        o.textContent = (p.title || cat.label) + ' — ' + cat.label;
         group.appendChild(o);
       });
       plate.appendChild(group);
@@ -1037,11 +988,7 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
       function toggle(sel, hide){
         document.querySelectorAll(sel).forEach(function(el){
           el.hidden = hide;
-          // A hidden field is still sent by FormData, so disable it too —
-          // otherwise a print order arrives carrying empty commission fields.
           el.querySelectorAll('input, select, textarea').forEach(function(f){
-            // The file input stays permanently disabled — see the comment on
-            // the upload field. Don't let the toggle switch it back on.
             if(f.hasAttribute('data-keep-disabled')) return;
             f.disabled = hide;
           });
@@ -1050,9 +997,7 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
       toggle('[data-print-only]', !isPrint);
       toggle('[data-commission-only]', isPrint);
       var subjLabel = document.querySelector('label[for="f-subject"]');
-      if(subjLabel){
-        subjLabel.textContent = isPrint ? 'What would you like?' : 'What should I draw?';
-      }
+      if(subjLabel) subjLabel.textContent = isPrint ? 'What would you like?' : 'What should I draw?';
       var brief = $('#f-brief');
       if(brief){
         brief.placeholder = isPrint
@@ -1066,22 +1011,14 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
 
   var form   = $('[data-order-form]');
   var status = $('[data-form-status]');
-
   function say(msg, ok){
     status.textContent = msg;
     status.className = 'form__status is-shown ' + (ok ? 'is-ok' : 'is-bad');
   }
-
   form.addEventListener('submit', function(e){
     e.preventDefault();
-
-    // Formspree not configured yet — fall back to the visitor's email app.
     if(form.getAttribute('action').indexOf('YOUR_FORM_ID') !== -1){
       var to = 'nhkrijnsen@gmail.com';
-      if($('#f-file').files.length){
-        say('Email can\u2019t carry the file this way \u2014 paste a link to the photo instead, or send it straight to my email address.', false);
-        return;
-      }
       var body =
         'Name: '            + $('#f-name').value    + '\n' +
         'Email: '           + $('#f-email').value   + '\n' +
@@ -1095,62 +1032,29 @@ button.book:hover,button.book:focus-visible{transform:translateY(-8px);}
       say('Opening your email app — send the message that appears and it reaches me.', true);
       return;
     }
-
     var btn = $('button[type=submit]', form);
     btn.disabled = true;
     say('Sending…', true);
-
     fetch(form.getAttribute('action'), {
-      method:  'POST',
-      body:    new FormData(form),
-      headers: { 'Accept': 'application/json' }
+      method:  'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }
     }).then(function(res){
-      if(res.ok){
-        form.reset();
-        say('Request sent. I\u2019ll get back to you within a couple of days.', true);
-      } else {
-        say('That didn\u2019t send. Email me directly and I\u2019ll pick it up from there.', false);
-      }
+      if(res.ok){ form.reset(); say('Request sent. I’ll get back to you within a couple of days.', true); }
+      else { say('That didn’t send. Email me directly and I’ll pick it up from there.', false); }
     }).catch(function(){
-      say('That didn\u2019t send. Email me directly and I\u2019ll pick it up from there.', false);
+      say('That didn’t send. Email me directly and I’ll pick it up from there.', false);
     }).then(function(){ btn.disabled = false; });
   });
 
-
-  /* ---------- sticky mobile bar: show once past the hero ---------- */
-  (function(){
-    var bar = $('#mobar'), orderSec = $('#order');
-    if(!bar || !orderSec) return;
-
-    function paint(){
-      var pastHero   = window.scrollY > 500;
-      var r          = orderSec.getBoundingClientRect();
-      // The form counts as "in view" once its top reaches the lower half of
-      // the screen — no point offering an Order button over the order form.
-      var formInView = r.top < window.innerHeight * 0.75 && r.bottom > 0;
-      bar.classList.toggle('is-up', pastHero && !formInView);
-    }
-
-    window.addEventListener('scroll', paint, { passive:true });
-    window.addEventListener('resize', paint);
-    // Lazy images change the page height after the last scroll event, which
-    // would otherwise leave the bar stuck in a stale state.
-    window.addEventListener('load', paint);
-    setInterval(paint, 500);
-    paint();
-  })();
-
   /* ---------- reveal on scroll ---------- */
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin:'0px 0px -60px 0px' });
-    $$('.reveal').forEach(function(el){ io.observe(el); });
-  } else {
-    $$('.reveal').forEach(function(el){ el.classList.add('is-in'); });
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { rootMargin:'0px 0px -60px 0px' }) : null;
+  function revealNow(){
+    $$('.view.is-active .reveal').forEach(function(el){
+      if(io) io.observe(el); else el.classList.add('is-in');
+    });
   }
+  revealNow();
 })();
 </script>
 </body>
