@@ -2,1059 +2,277 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cari's Alexandria — hand-drawn portraits &amp; animal studies</title>
-<meta name="description" content="Custom pencil and ink portraits of people and pets, drawn by hand from your photo. Browse the gallery, request a commission, or take a print home. Based in Nijmegen.">
-
-<meta property="og:title" content="Cari's Alexandria — hand-drawn portraits &amp; animal studies">
-<meta property="og:description" content="Send a photo, get a drawing. Graphite and ink portraits of people and pets.">
-<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cari’s Alexandria: pencil portraits of people and pets</title>
+<meta name="description" content="Realistic graphite pencil portraits of people and pets, drawn by hand from your photo. Based in Nijmegen.">
+<meta property="og:title" content="Cari’s Alexandria: pencil portraits of people and pets">
+<meta property="og:description" content="Send a photo, get a hand-drawn portrait.">
 <meta property="og:image" content="https://carinatuur-jpg.github.io/cari-alexandria/images/social-card.jpg">
-<meta property="og:url" content="https://carinatuur-jpg.github.io/cari-alexandria/">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23E7E5DF'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='68' fill='%23A8636B' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#E7E5DF">
+<meta name="theme-color" content="#A8636B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Karla:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   Cari's Alexandria — home/hub rebuild, September 2026.
-   Same palette as before: dusty rose (pink book) + sage (green
-   book), on cool paper with graphite ink. Structure is new —
-   a central Home with a fixed dock, five category cards, a
-   full-screen piece viewer, and a background "wall" you can
-   step into.
-   ============================================================ */
-:root{
-  --paper:#E7E5DF;
-  --paper-2:#F3F2EE;
-  --ink:#17181A;
-  --graphite:#55575C;
-  --graphite-soft:#8A8C91;
-  --rose:#A8636B;
-  --sage:#7C8A70;
-  --line:#C9C6BE;
+:root{--paper:#E7E5DF;--card:#F3F2EE;--ink:#17181A;--grey:#55575C;--rose:#A8636B;--line:#C9C6BE;
+--serif:'Bodoni Moda',Georgia,serif;--sans:'Karla',system-ui,sans-serif;--s:6.4px}
+@media(min-width:700px){:root{--s:9px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 
-  --display:'Bodoni Moda', Georgia, serif;
-  --body:'Karla', system-ui, sans-serif;
-  --mono:'JetBrains Mono', ui-monospace, monospace;
+.banner{position:sticky;top:0;z-index:20;background:var(--rose);text-align:center;padding:calc(.8rem + env(safe-area-inset-top)) 1rem .8rem}
+.banner a{font:400 1.8rem/1.1 var(--serif);color:var(--card);text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:1.2rem 1rem 1rem}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.7rem}
+.lead{color:var(--grey);margin:.6rem 0 1.2rem}
+.back{display:inline-block;margin-bottom:1rem;color:var(--grey)}
 
-  --pad:clamp(1.2rem, 5vw, 4rem);
-  --dock-h: 4.6rem;
-}
+/* home */
+.tag{font:400 1.25rem/1.35 var(--serif);text-align:center;margin:.6rem auto 1.2rem;max-width:30ch}
+.bigs{display:grid;gap:1rem}
+.big{position:relative;display:block;min-height:44vh;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;position:absolute;inset:0}
+.collage img{width:100%;height:100%;object-fit:cover}
+.big span{position:absolute;left:0;right:0;bottom:0;padding:3rem 1rem 1rem;color:#fff;font:400 2.2rem/1 var(--serif);background:linear-gradient(transparent,rgba(23,24,26,.8))}
+@media(min-width:700px){.bigs{grid-template-columns:1fr 1fr}.big{min-height:62vh}}
 
-*{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;}
-  *,*::before,*::after{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
-}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--body);
-  font-size:17px;
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-  padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom));
-}
-img{max-width:100%; display:block;}
-a{color:inherit;}
-button{font:inherit; color:inherit; cursor:pointer; background:none; border:none;}
+/* commissions */
+.panel{background:var(--card);border:1px solid var(--line);margin-bottom:1.2rem}
+.panel .collage{position:relative;height:190px}
+.panel .body{padding:1rem}
+.panel p{color:var(--grey);margin:.4rem 0 0}
+.sizes{display:flex;gap:.9rem;align-items:flex-end;justify-content:center;margin-top:1.1rem}
+.size{text-align:center;line-height:1.3}
+.size .box{overflow:hidden;border:1px solid var(--ink);margin:0 auto .4rem;background:var(--paper)}
+.size .box img,.art .box img{width:100%;height:100%;object-fit:cover}
+.size b{font-weight:600}
+.steps{margin:1.4rem 0 0;padding-left:1.3rem;color:var(--grey)}
+.steps li{margin-bottom:.5rem}
 
-body::before{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.45;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
-  mix-blend-mode:multiply;
-}
+/* sheet (size detail + order) */
+.sheet,.viewer{position:fixed;inset:0;display:none}
+.sheet{z-index:40;background:rgba(23,24,26,.6);align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet-in{position:relative;background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:1.2rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom));border-radius:14px 14px 0 0}
+.close{position:absolute;top:.8rem;right:1rem;color:var(--grey)}
+.art{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.4rem;margin:.6rem 0 1rem}
+.art .box{overflow:hidden;border:1px solid var(--ink);background:var(--paper)}
+.vh{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;color:var(--grey)}
+.hw{text-align:center;color:var(--grey)}
+.price{font:400 1.8rem/1 var(--serif);margin:.4rem 0 .6rem}
+.order{display:block;text-align:center;background:var(--ink);color:var(--card);text-decoration:none;padding:.9rem 1rem;margin:1rem 0 .6rem;border-radius:2px;font-weight:600}
+.order:hover{background:var(--rose)}
+.fine{color:var(--grey);font-size:.9rem;margin:0}
 
-.wrap{max-width:1180px; margin:0 auto; padding-inline:var(--pad); position:relative; z-index:2;}
-.eyebrow{
-  font-family:var(--mono); font-size:0.7rem; letter-spacing:0.18em;
-  text-transform:uppercase; color:var(--graphite-soft); margin:0;
-}
-.btn{
-  display:inline-block; text-decoration:none; border:none; border-radius:2px;
-  font-family:var(--mono); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;
-  padding:0.85rem 1.5rem; transition:background 0.2s, color 0.2s, border-color 0.2s;
-}
-.btn--solid{background:var(--ink); color:var(--paper-2);}
-.btn--solid:hover{background:var(--rose);}
-.btn--line{background:none; color:var(--ink); border:1px solid var(--ink);}
-.btn--line:hover{border-color:var(--rose); color:var(--rose);}
+/* portfolio */
+.tabs{display:flex;gap:.5rem;margin:1rem 0}
+.tabs button{flex:1;padding:.7rem;border:1px solid var(--ink);border-radius:2px;font-weight:600}
+.tabs button.on{background:var(--ink);color:var(--card)}
+.bar{display:flex;justify-content:space-between;align-items:baseline;width:100%;text-align:left;padding:1.1rem 1rem;border:1px solid var(--line);background:var(--card);margin-bottom:.6rem;text-decoration:none}
+.bar:hover{border-color:var(--rose)}
+.bar b{font:400 1.45rem/1 var(--serif)}
+.bar small{color:var(--grey)}
+.masonry{columns:2 150px;column-gap:.6rem}
+.masonry button{display:block;width:100%;margin-bottom:.6rem;break-inside:avoid}
+.masonry img{width:100%;height:auto}
 
-/* ---------------- view shell ---------------- */
-.view{display:none;}
-.view.is-active{display:block;}
-.view__head{
-  padding:clamp(2rem,6vw,3.2rem) 0 clamp(1.2rem,3vw,1.8rem);
-  border-bottom:1px solid var(--line); margin-bottom:clamp(1.6rem,4vw,2.6rem);
-}
-.view__head h1{
-  font-family:var(--display); font-weight:400;
-  font-size:clamp(2rem,5vw,3.2rem); line-height:1.05; margin:0.5rem 0 0;
-}
-.view__head h1 em{font-style:italic; color:var(--rose);}
-.view__head p{color:var(--graphite); max-width:56ch; margin:1rem 0 0;}
-.view--body{padding-bottom:clamp(3rem,6vw,4.5rem);}
+/* viewer */
+.viewer{z-index:60;background:rgba(20,21,23,.96);flex-direction:column;align-items:center;justify-content:center;padding:1rem;color:var(--card);text-align:center}
+.viewer.open{display:flex}
+.viewer img{max-width:100%;max-height:72vh;object-fit:contain;background:var(--card);padding:.4rem}
+.viewer p{margin:.8rem 0 0;font:400 1.2rem var(--serif)}
+.vnav{display:flex;gap:2rem;margin-top:.6rem;font-size:2rem;line-height:1}
+.vx{position:absolute;top:calc(.8rem + env(safe-area-inset-top));right:1rem;color:var(--card)}
 
-/* ---------------- HOME ---------------- */
-#home{position:relative; min-height:calc(100vh - var(--dock-h)); overflow:hidden;}
-.home-wall{
-  position:absolute; inset:0; z-index:0; cursor:pointer;
-  opacity:0.14; filter:grayscale(0.35);
-}
-.home-wall__grid{
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
-  gap:2px; height:100%; width:100%;
-}
-.home-wall__grid img{width:100%; height:100%; object-fit:cover;}
-.home-wall__hint{
-  display:none; /* the visible, clickable hint lives in the hero card instead —
-                    see .home-hero__hint. This absolute one stays out of the
-                    way of the fixed dock at the bottom of the page. */
-}
-.home-hero__hint{
-  display:inline-block; margin-top:1.1rem; cursor:pointer;
-  font-family:var(--mono); font-size:0.64rem; letter-spacing:0.12em; text-transform:uppercase;
-  color:var(--graphite-soft); border-bottom:1px dashed var(--graphite-soft); padding-bottom:2px;
-}
-.home-hero__hint:hover{color:var(--rose); border-bottom-color:var(--rose);}
-
-.home-hero{position:relative; z-index:2; padding:clamp(2.4rem,7vw,4.5rem) 0 clamp(1.4rem,4vw,2rem); text-align:center;}
-.home-hero__card{
-  display:inline-block; background:rgba(243,242,238,0.88); backdrop-filter:blur(6px);
-  border:1px solid var(--line); padding:clamp(1.4rem,4vw,2.2rem) clamp(1.6rem,5vw,3rem);
-  max-width:52ch;
-}
-.home-hero h1{
-  font-family:var(--display); font-weight:400;
-  font-size:clamp(2rem,5.5vw,3.4rem); line-height:1.04; margin:0.6rem 0 0;
-}
-.home-hero h1 em{font-style:italic; color:var(--rose);}
-.home-hero p{color:var(--graphite); margin:1rem 0 0; font-size:0.98rem;}
-
-.cards{
-  position:relative; z-index:2;
-  display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(0.7rem,2vw,1.2rem);
-  padding:0 var(--pad) clamp(2rem,5vw,3rem);
-}
-@media (max-width:900px){ .cards{grid-template-columns:repeat(3,1fr);} }
-@media (max-width:560px){ .cards{grid-template-columns:repeat(2,1fr);} }
-
-.card{
-  background:var(--paper-2); border:1px solid var(--line); text-align:left;
-  display:flex; flex-direction:column; transition:transform 0.2s ease, border-color 0.2s;
-}
-.card:hover,.card:focus-visible{transform:translateY(-4px); border-color:var(--rose);}
-.card__thumb{aspect-ratio:4/5; overflow:hidden; background:var(--paper);}
-.card__thumb img{width:100%; height:100%; object-fit:cover; filter:contrast(1.05);}
-.card--empty .card__thumb{
-  display:flex; align-items:center; justify-content:center; text-align:center;
-  background:repeating-linear-gradient(45deg,var(--paper-2) 0 10px,var(--paper) 10px 20px);
-}
-.card--empty .card__thumb span{
-  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase;
-  color:var(--graphite-soft); padding:0 0.5rem;
-}
-.card__meta{padding:0.7rem 0.8rem;}
-.card__meta strong{font-family:var(--display); font-weight:400; font-size:1.05rem; display:block;}
-.card__meta span{
-  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase;
-  color:var(--graphite-soft);
-}
-
-/* ---------------- category / gallery grid ---------------- */
-.gallery{
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
-  gap:clamp(0.8rem,2vw,1.4rem);
-}
-.plate-btn{
-  background:var(--paper-2); border:1px solid var(--line); padding:0.55rem;
-  display:flex; flex-direction:column; gap:0.55rem; text-align:left;
-  transition:border-color 0.2s, transform 0.2s; width:100%;
-}
-.plate-btn:hover,.plate-btn:focus-visible{border-color:var(--rose); transform:translateY(-3px);}
-.plate-btn img{width:100%; aspect-ratio:4/5; object-fit:cover; filter:contrast(1.05);}
-.plate-btn__cap{
-  display:flex; justify-content:space-between; gap:0.6rem; align-items:baseline;
-  font-family:var(--mono); font-size:0.62rem; letter-spacing:0.08em;
-  text-transform:uppercase; color:var(--graphite-soft);
-}
-.plate-btn__cap b{font-weight:400; color:var(--ink); text-transform:none; font-size:0.78rem; font-family:var(--body); text-align:left;}
-.gallery__empty{
-  border:1px dashed var(--line); padding:clamp(2rem,5vw,3rem); text-align:center;
-  color:var(--graphite); background:var(--paper-2);
-}
-.gallery__empty strong{display:block; font-family:var(--display); font-size:1.3rem; font-weight:400; margin-bottom:0.5rem; color:var(--ink);}
-
-/* ---------------- fullscreen piece viewer ---------------- */
-.viewer{
-  position:fixed; inset:0; z-index:80; display:none;
-  background:rgba(20,21,23,0.96);
-  padding:clamp(0.8rem,3vw,2.5rem);
-}
-.viewer.is-open{display:flex; flex-direction:column;}
-.viewer__top{
-  display:flex; justify-content:space-between; align-items:center; gap:1rem;
-  color:var(--paper); font-family:var(--mono); font-size:0.7rem;
-  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.8rem;
-}
-.viewer__top button{
-  border:1px solid rgba(243,242,238,0.35); color:var(--paper-2);
-  border-radius:2px; padding:0.35rem 0.8rem; font-family:var(--mono);
-  font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
-}
-.viewer__top button:hover{border-color:var(--paper-2);}
-.viewer__stage{flex:1; display:flex; align-items:center; justify-content:center; gap:0.8rem; min-height:0;}
-.viewer__stage img{max-width:100%; max-height:100%; object-fit:contain; background:var(--paper-2); padding:0.5rem;}
-.viewer__nav{
-  border:1px solid rgba(243,242,238,0.3); color:var(--paper-2);
-  width:44px; height:44px; border-radius:50%; flex:none; font-size:1.1rem; line-height:1;
-}
-.viewer__nav:hover{border-color:var(--paper-2);}
-.viewer__cap{color:var(--paper); text-align:center; margin-top:0.9rem; max-width:60ch; margin-inline:auto;}
-.viewer__cap strong{font-family:var(--display); font-weight:400; font-size:1.2rem; display:block;}
-.viewer__cap span.viewer__meta{
-  font-family:var(--mono); font-size:0.66rem; letter-spacing:0.1em;
-  text-transform:uppercase; color:rgba(243,242,238,0.6);
-}
-.viewer__cap p{margin:0.5rem 0 0; font-size:0.92rem; color:rgba(243,242,238,0.85);}
-@media (max-width:620px){ .viewer__nav{width:38px; height:38px;} }
-
-/* ---------------- wall mode ---------------- */
-.wallmode{
-  position:fixed; inset:0; z-index:70; display:none;
-  background:var(--paper); overflow-y:auto;
-  padding:clamp(1rem,3vw,2rem) clamp(1rem,3vw,2rem) calc(var(--dock-h) + 2rem);
-}
-.wallmode.is-open{display:block;}
-.wallmode__head{
-  font-family:var(--mono); font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase;
-  color:var(--graphite-soft); margin-bottom:1.2rem; text-align:center;
-}
-.wallmode__grid{
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:0.5rem;
-  max-width:1180px; margin:0 auto;
-}
-.wallmode__grid button{padding:0; overflow:hidden; border:1px solid var(--line); background:var(--paper-2); display:block;}
-.wallmode__grid img{width:100%; aspect-ratio:4/5; object-fit:cover; display:block; transition:transform 0.2s;}
-.wallmode__grid button:hover img,.wallmode__grid button:focus-visible img{transform:scale(1.05);}
-
-/* ---------------- dock ---------------- */
-.dock{
-  position:fixed; left:0; right:0; bottom:0; z-index:75; /* above .wallmode (70), so
-    Home is always clickable — including in wall mode, per spec. */
-  display:flex; align-items:center; justify-content:center; gap:clamp(0.4rem,2vw,1.4rem);
-  height:var(--dock-h); padding:0 0.6rem calc(0 + env(safe-area-inset-bottom));
-  background:rgba(231,229,223,0.94); backdrop-filter:blur(10px);
-  border-top:1px solid var(--line);
-}
-.dock__side{display:flex; align-items:center; gap:clamp(0.3rem,1.6vw,1rem); flex:1; justify-content:space-evenly;
-  min-width:0; transition:opacity 0.2s;}
-.dock__side--left{justify-content:flex-end;}
-.dock__side--right{justify-content:flex-start;}
-.dock__btn{
-  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.06em; text-transform:uppercase;
-  color:var(--graphite); text-align:center; padding:0.3rem 0.2rem; white-space:nowrap;
-  border-bottom:2px solid transparent;
-}
-.dock__btn:hover,.dock__btn.is-current{color:var(--ink); border-bottom-color:var(--rose);}
-.dock__home{
-  flex:none; width:3.4rem; height:3.4rem; border-radius:50%;
-  background:var(--ink); color:var(--paper-2);
-  display:flex; align-items:center; justify-content:center;
-  font-family:var(--display); font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase;
-  border:1px solid var(--ink); z-index:2;
-}
-.dock__home:hover{background:var(--rose); border-color:var(--rose);}
-body.wall-open .dock__side{opacity:0; pointer-events:none;}
-@media (max-width:640px){
-  .dock__btn{font-size:0.54rem;}
-  .dock__side{gap:0.4rem;}
-}
-@media (max-width:420px){
-  .dock__btn span{display:none;}
-  .dock__btn::after{content:attr(data-short);}
-}
-
-/* ---------------- commissions (carried over) ---------------- */
-.lanes{display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,3vw,2rem);}
-@media (max-width:880px){ .lanes{grid-template-columns:1fr;} }
-.lane{background:var(--paper-2); border:1px solid var(--line); display:flex; flex-direction:column;}
-.lane__img{aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--line);}
-.lane__img img{width:100%; height:100%; object-fit:cover; filter:contrast(1.05);}
-.lane__body{padding:clamp(1.2rem,3vw,1.8rem); display:flex; flex-direction:column; flex:1;}
-.lane h3{font-family:var(--display); font-weight:400; font-size:1.6rem; margin:0.4rem 0 0;}
-.lane__note{color:var(--graphite); font-size:0.95rem; margin:0.6rem 0 1.4rem;}
-.tiers{list-style:none; margin:0 0 1.4rem; padding:0; display:flex; flex-direction:column; gap:0.9rem;}
-.tier{display:grid; grid-template-columns:1fr auto; gap:0.3rem 1rem; padding-bottom:0.9rem; border-bottom:1px dashed var(--line);}
-.tier:last-child{border-bottom:none; padding-bottom:0;}
-.tier__name{font-weight:600;}
-.tier__price{font-family:var(--display); font-size:1.25rem; white-space:nowrap;}
-.tier__meta{grid-column:1/-1; font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--graphite-soft);}
-.lane .btn{margin-top:auto; text-align:center;}
-
-.steps{counter-reset:step; display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(1rem,2.5vw,2rem); margin-top:clamp(2rem,5vw,3rem);}
-@media (max-width:880px){ .steps{grid-template-columns:1fr 1fr;} }
-@media (max-width:520px){ .steps{grid-template-columns:1fr;} }
-.step{counter-increment:step; padding-top:1rem; border-top:2px solid var(--ink);}
-.step::before{content:counter(step,decimal-leading-zero); font-family:var(--mono); font-size:0.7rem; letter-spacing:0.12em; color:var(--rose);}
-.step h3{font-family:var(--display); font-weight:400; font-size:1.25rem; margin:0.5rem 0 0.4rem;}
-.step p{margin:0; font-size:0.93rem; color:var(--graphite);}
-
-.order{display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:start; margin-top:clamp(2.4rem,6vw,3.6rem);}
-@media (max-width:880px){ .order{grid-template-columns:1fr;} }
-.order__aside p{color:var(--graphite);}
-.order__aside ul{padding-left:1.1rem; color:var(--graphite); font-size:0.95rem;}
-.order__aside li{margin-bottom:0.5rem;}
-.form{background:var(--paper-2); border:1px solid var(--line); padding:clamp(1.2rem,3vw,2rem);}
-.field{margin-bottom:1.1rem;}
-.field label{display:block; font-family:var(--mono); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--graphite); margin-bottom:0.4rem;}
-.field input,.field select,.field textarea{
-  width:100%; font:inherit; font-size:0.95rem; color:var(--ink);
-  background:var(--paper); border:1px solid var(--line); border-radius:2px; padding:0.65rem 0.75rem;
-}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--rose); outline-offset:1px; border-color:var(--rose);}
-.field textarea{min-height:120px; resize:vertical;}
-.field__row{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
-@media (max-width:520px){ .field__row{grid-template-columns:1fr;} }
-.form__note{font-size:0.85rem; color:var(--graphite-soft); margin:0.8rem 0 0;}
-.form .btn{width:100%; text-align:center;}
-.form__status{margin-top:0.9rem; font-size:0.9rem; display:none;}
-.form__status.is-shown{display:block;}
-.form__status.is-ok{color:var(--sage);}
-.form__status.is-bad{color:var(--rose);}
-[hidden]{display:none !important;}
-
-/* ---------------- merch / prints ---------------- */
-.prints{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem; margin-top:1.4rem;}
-.printcard{border:1px solid var(--line); background:var(--paper-2); padding:1.6rem 1.4rem; text-align:center;}
-.printcard__size{font-family:var(--display); font-size:2.4rem; line-height:1; color:var(--rose);}
-.printcard__dim{font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--graphite-soft); margin:.5rem 0 1rem;}
-.printcard__price{font-family:var(--display); font-size:1.5rem; margin:0 0 .7rem;}
-.printcard__note{font-size:.86rem; color:var(--graphite); margin:0;}
-.prints__ship{margin-top:1.6rem; font-size:.9rem; color:var(--graphite); border-top:1px solid var(--line); padding-top:1.2rem;}
-.paying{margin-top:2.4rem; border:1px solid var(--line); background:var(--paper-2); padding:1.8rem;}
-.paying h3{font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--graphite); margin:0 0 1.2rem; font-weight:600;}
-.paying__steps{margin:0; padding-left:1.2rem;}
-.paying__steps li{margin-bottom:.7rem; font-size:.92rem; line-height:1.6;}
-.paying__steps strong{font-weight:600;}
-.paying__note{margin:1.2rem 0 0; padding-top:1rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--graphite);}
-.merch__soon{border:1px dashed var(--line); padding:clamp(1.6rem,4vw,2.4rem); background:var(--paper-2); color:var(--graphite); margin-top:1rem;}
-
-/* ---------------- upcoming / contact / about ---------------- */
-.updates{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1.2rem;}
-.updates li{border-bottom:1px dashed var(--line); padding-bottom:1.2rem;}
-.updates li:last-child{border-bottom:none;}
-.updates strong{font-family:var(--display); font-weight:400; font-size:1.25rem; display:block;}
-.updates span{font-family:var(--mono); font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--graphite-soft);}
-.updates p{margin:0.4rem 0 0; color:var(--graphite);}
-.updates__empty{border:1px dashed var(--line); padding:clamp(1.6rem,4vw,2.4rem); background:var(--paper-2); color:var(--graphite);}
-
-.locked{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.9rem;}
-.locked li{
-  display:flex; align-items:center; gap:1rem;
-  border:1px solid var(--line); background:var(--paper-2);
-  padding:0.9rem 1.1rem;
-}
-.locked__icon{
-  flex:none; width:46px; height:46px; display:flex; align-items:center; justify-content:center;
-  border:1px solid var(--line); background:var(--paper); color:var(--graphite);
-}
-.locked__icon svg{width:24px; height:24px;}
-.locked__label{flex:1; min-width:0;}
-.locked__label strong{font-family:var(--display); font-weight:400; font-size:1.1rem; display:block;}
-.locked__label span{font-family:var(--mono); font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--graphite-soft);}
-.locked__lock{flex:none; width:18px; height:18px; color:var(--graphite-soft);}
-.locked__note{margin:1.4rem 0 0; font-size:0.88rem; color:var(--graphite-soft);}
-
-.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.5rem,4vw,3rem); align-items:start;}
-@media (max-width:760px){ .contact-grid{grid-template-columns:1fr;} }
-.contact-list{list-style:none; margin:0; padding:0;}
-.contact-list li{padding:0.8rem 0; border-bottom:1px solid var(--line);}
-.contact-list a{text-decoration:none; border-bottom:1px solid var(--line);}
-.contact-list a:hover{color:var(--rose); border-bottom-color:var(--rose);}
-.guestbook__fallback{border:1px dashed var(--line); padding:clamp(1.2rem,3vw,2rem); background:var(--paper-2); color:var(--graphite); font-size:0.95rem;}
-
-.about p{color:var(--graphite); max-width:62ch;}
-.about strong.edit{color:var(--rose);}
-
-.reveal{opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease;}
-.reveal.is-in{opacity:1; transform:none;}
-@media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none;} }
-:focus-visible{outline:2px solid var(--rose); outline-offset:2px;}
+.about p{max-width:60ch}
+.foot{display:flex;justify-content:center;gap:1.8rem;padding:1.4rem 1rem calc(2rem + env(safe-area-inset-bottom));color:var(--grey)}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--rose)}
 </style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Cari's Alexandria",
-  "description": "Hand-drawn graphite and ink portraits of people and animals, made to order from your photo.",
-  "url": "https://carinatuur-jpg.github.io/cari-alexandria/",
-  "email": "nhkrijnsen@gmail.com",
-  "areaServed": { "@type": "Country", "name": "Netherlands" },
-  "address": { "@type": "PostalAddress", "addressLocality": "Nijmegen", "addressCountry": "NL" },
-  "priceRange": "€25-€240",
-  "makesOffer": [
-    { "@type": "Offer", "name": "Pet portrait commission", "priceCurrency": "EUR", "price": "35" },
-    { "@type": "Offer", "name": "Portrait commission", "priceCurrency": "EUR", "price": "40" },
-    { "@type": "Offer", "name": "Art print", "priceCurrency": "EUR", "price": "25" }
-  ]
-}
-</script>
 </head>
 <body>
-
-<!-- ============================================================
-     HOME
-     ============================================================ -->
-<section class="view is-active" id="home" data-view="home">
-  <div class="home-wall" id="homeWall" aria-hidden="true">
-    <div class="home-wall__grid" id="homeWallGrid"></div>
-    <div class="home-wall__hint">tap the wall to browse it full size</div>
-  </div>
-  <div class="home-hero">
-    <div class="home-hero__card">
-      <p class="eyebrow">Graphite &amp; ink · drawn by hand · Nijmegen, NL</p>
-      <h1>Send me a photo.<br>I'll <em>draw</em> it.</h1>
-      <p>Pick a shelf below to look through the work, or use Commissions to
-        start a drawing of your own.</p>
-      <button type="button" class="home-hero__hint" id="wallHintBtn">or browse the wall behind everything</button>
-    </div>
-  </div>
-  <div class="cards" id="cards"></div>
-</section>
-
-<!-- ============================================================
-     CATEGORY (one shared view, filled per card)
-     ============================================================ -->
-<section class="view" id="category" data-view="category">
-  <div class="wrap view--body">
-    <div class="view__head reveal">
-      <p class="eyebrow">Gallery</p>
-      <h1 id="categoryTitle">—</h1>
-      <p id="categorySub"></p>
-    </div>
-    <div class="gallery" id="categoryGrid"></div>
-  </div>
-</section>
-
-<!-- ============================================================
-     COMMISSIONS
-     >>> EDIT YOUR PRICES AND TIMES BELOW. <<<
-     Every €number and every "about X days" here is a placeholder
-     carried over from the old site — change them to what you
-     actually want to charge and how long you actually need.
-     ============================================================ -->
-<section class="view" id="commissions" data-view="commissions">
-  <div class="wrap view--body">
-    <div class="view__head reveal">
-      <p class="eyebrow">Commissions</p>
-      <h1>Two things I draw well</h1>
-      <p>Every drawing is made by hand from the photo you send. Price depends on how much detail and time goes into it — the lighter tiers are line and light shading, the heavier ones are fully rendered.</p>
-    </div>
-
-    <div class="lanes">
-      <article class="lane reveal">
-        <div class="lane__img"><img src="images/green-chimp-thumb.jpg" loading="lazy" width="520" height="650" alt="Graphite study of a young chimpanzee"></div>
-        <div class="lane__body">
-          <p class="eyebrow">Lane one</p>
-          <h3>Animals &amp; pets</h3>
-          <p class="lane__note">Your dog, cat, horse, bird — or any animal you like. Fur and feathers are where the detail tiers make the biggest difference.</p>
-          <ul class="tiers">
-            <li class="tier"><span class="tier__name">Line study</span><span class="tier__price">€35</span><span class="tier__meta">Head only · light shading · about 3 days</span></li>
-            <li class="tier"><span class="tier__name">Shaded portrait</span><span class="tier__price">€70</span><span class="tier__meta">Head &amp; chest · full shading · about 1 week</span></li>
-            <li class="tier"><span class="tier__name">Full render</span><span class="tier__price">€130</span><span class="tier__meta">Full body or background · about 1 week</span></li>
-            <li class="tier"><span class="tier__name">Special request</span><span class="tier__price">from €220</span><span class="tier__meta">Complex fur, patterns, or several animals · about 2 weeks</span></li>
-          </ul>
-          <a href="#" class="btn btn--line" data-prefill="Animals &amp; pets">Request an animal drawing</a>
-        </div>
-      </article>
-
-      <article class="lane reveal">
-        <div class="lane__img"><img src="images/pink-portrait-1-thumb.jpg" loading="lazy" width="520" height="650" alt="Graphite portrait study of a person"></div>
-        <div class="lane__body">
-          <p class="eyebrow">Lane two</p>
-          <h3>People &amp; portraits</h3>
-          <p class="lane__note">A person, a couple, a family member, or a character out of your head. Good for gifts — send the photo and tell me the occasion.</p>
-          <ul class="tiers">
-            <li class="tier"><span class="tier__name">Line study</span><span class="tier__price">€40</span><span class="tier__meta">Head only · light shading · about 3 days</span></li>
-            <li class="tier"><span class="tier__name">Shaded portrait</span><span class="tier__price">€80</span><span class="tier__meta">Head &amp; shoulders · full shading · about 1 week</span></li>
-            <li class="tier"><span class="tier__name">Full render</span><span class="tier__price">€150</span><span class="tier__meta">Half body, two people, or background · about 1 week</span></li>
-            <li class="tier"><span class="tier__name">Special request</span><span class="tier__price">from €240</span><span class="tier__meta">Group scenes or anything unusual · about 2 weeks</span></li>
-          </ul>
-          <a href="#" class="btn btn--line" data-prefill="People &amp; portraits">Request a portrait</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="steps">
-      <div class="step reveal"><h3>You send a photo</h3><p>Fill in the form below with your reference photo and what you have in mind. Clear, well-lit photos make the best drawings.</p></div>
-      <div class="step reveal"><h3>I confirm the price</h3><p>I reply with the tier that fits, the final price, and when I can have it done. Nothing starts until you say yes.</p></div>
-      <div class="step reveal"><h3>You see it in progress</h3><p>I send a photo of the drawing partway through. If something's off, that's the moment to tell me and I'll fix it.</p></div>
-      <div class="step reveal"><h3>You get the drawing</h3><p>A high-resolution scan by email, and the original on paper posted to you if you want it.</p></div>
-    </div>
-
-    <div class="order">
-      <aside class="order__aside reveal">
-        <p>You're not paying anything yet. This just starts the conversation — I'll reply with a price and a date before any work begins.</p>
-        <ul>
-          <li>Attach or link your reference photo. Higher resolution is better.</li>
-          <li>Tell me if it's a gift and when you need it by.</li>
-          <li>Ask for something unusual if you want — I'd rather try it than not.</li>
-        </ul>
-        <p class="eyebrow" style="margin-top:1.6rem;">Prefer email?</p>
-        <p><a href="mailto:nhkrijnsen@gmail.com">nhkrijnsen@gmail.com</a></p>
-      </aside>
-
-      <!-- ============================================================
-           >>> TO MAKE THIS FORM ACTUALLY SEND: <<<
-           1. Make a free account at https://formspree.io
-           2. Create a form; it gives you an endpoint URL
-           3. Paste that URL into action="" below, replacing this one
-           ============================================================ -->
-      <form class="form reveal" action="https://formspree.io/f/xvkowgvz" method="POST" enctype="multipart/form-data" data-order-form>
-        <div class="field__row">
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
-          <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-        </div>
-        <div class="field__row">
-          <div class="field">
-            <label for="f-subject">What should I draw?</label>
-            <select id="f-subject" name="subject_type">
-              <option>A new drawing of my animal or pet</option>
-              <option>A new drawing of a person</option>
-              <option>A print of a drawing you already made</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="field" data-commission-only>
-            <label for="f-tier">Detail level</label>
-            <select id="f-tier" name="tier">
-              <option>Line study</option><option>Shaded portrait</option><option>Full render</option>
-              <option>Special request</option><option>Not sure — advise me</option>
-            </select>
-          </div>
-        </div>
-        <div class="field" data-print-only hidden>
-          <label for="f-plate">Which drawing?</label>
-          <select id="f-plate" name="plate"></select>
-        </div>
-        <div class="field__row" data-print-only hidden>
-          <div class="field"><label for="f-size">Print size</label><select id="f-size" name="print_size"><option>A4 — €25</option><option>A3 — €40</option></select></div>
-          <div class="field"><label for="f-qty">How many</label><select id="f-qty" name="quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
-        </div>
-        <!-- Upload field disabled: Formspree's free plan rejects file uploads. -->
-        <div class="field" hidden>
-          <label for="f-file">Upload your reference photo</label>
-          <input id="f-file" name="attachment" type="file" accept="image/*" multiple disabled data-keep-disabled>
-        </div>
-        <div class="field" data-commission-only>
-          <label for="f-photo">Link to your reference photo</label>
-          <input id="f-photo" name="reference_link" type="url" placeholder="Google Drive, Dropbox, WeTransfer…">
-        </div>
-        <div class="field">
-          <label for="f-brief">What you have in mind</label>
-          <textarea id="f-brief" name="brief" placeholder="Who or what is in the photo, whether it's a gift, any deadline, anything you want emphasised."></textarea>
-        </div>
-        <button type="submit" class="btn btn--solid">Send request</button>
-        <p class="form__note">I read everything and reply myself, usually within a couple of days.</p>
-        <p class="form__status" data-form-status role="status"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     MERCH — prints of existing work. Add real products here
-     when there are more than prints to sell.
-     >>> EDIT: prices below once you've quoted a print shop. <<<
-     ============================================================ -->
-<section class="view" id="merch" data-view="merch">
-  <div class="wrap view--body">
-    <div class="view__head reveal">
-      <p class="eyebrow">Merch</p>
-      <h1>Take a drawing home</h1>
-      <p>Drawings from the gallery, printed properly on heavy paper. Each one is printed after you order it, signed on the back, and posted flat. Nothing is mass produced — if you want one, I make one.</p>
-    </div>
-
-    <div class="prints">
-      <div class="printcard reveal"><div class="printcard__size">A4</div><p class="printcard__dim">21 &times; 29.7 cm</p><p class="printcard__price">&euro;25</p><p class="printcard__note">Fits a standard frame. Posted flat in a board envelope.</p></div>
-      <div class="printcard reveal"><div class="printcard__size">A3</div><p class="printcard__dim">29.7 &times; 42 cm</p><p class="printcard__price">&euro;40</p><p class="printcard__note">The one to pick if the drawing has fine detail.</p></div>
-      <div class="printcard reveal"><div class="printcard__size">Two or more</div><p class="printcard__dim">any sizes</p><p class="printcard__price">&minus;15%</p><p class="printcard__note">Posted together, so you only pay postage once.</p></div>
-    </div>
-
-    <p class="prints__ship reveal">Postage &euro;4.95 within the Netherlands, &euro;9.95 elsewhere in Europe. Say which drawing you want when you request one — every piece in the gallery is available as a print.</p>
-
-    <a href="#" class="btn btn--solid reveal" data-goto="commissions" data-prefill-print="1" style="margin-top:1.6rem;">Request a print</a>
-
-    <div class="merch__soon reveal">
-      <strong style="font-family:var(--display); font-size:1.1rem; display:block; margin-bottom:0.4rem; color:var(--ink);">More on the way</strong>
-      Nothing else is listed yet — this is the place for stickers, postcards, or anything else that comes out of the 3D and pixel art work later.
-    </div>
-
-    <div class="paying reveal">
-      <h3>How paying works</h3>
-      <ol class="paying__steps">
-        <li><strong>You send the form.</strong> Nothing is charged and you are not committed to anything yet.</li>
-        <li><strong>I reply with the exact price</strong> including postage, and a date. If it is a commission I confirm what I can do before you pay.</li>
-        <li><strong>You pay by Tikkie or bank transfer.</strong> I send you a link; it opens in your own banking app. Prints are paid in full. Commissions are half up front, half when you have seen the finished drawing.</li>
-        <li><strong>It goes in the post</strong>, and I send you the tracking code.</li>
-      </ol>
-      <p class="paying__note">No account needed, no card details go anywhere near this website. If a commission goes wrong at my end before I start, you get the deposit back.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     UPCOMING PROJECTS — public-facing only. Not the place for
-     anything you wouldn't want a stranger reading.
-     ============================================================ -->
-<section class="view" id="upcoming" data-view="upcoming">
-  <div class="wrap view--body">
-    <div class="view__head reveal">
-      <p class="eyebrow">Upcoming</p>
-      <h1>What's next</h1>
-      <p>A short, public list — new sketchbooks, new categories going live, anything worth watching for.</p>
-    </div>
-
-    <ul class="locked reveal">
-      <li>
-        <span class="locked__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9 9 9 0 0 1 0-18z" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.3" fill="var(--paper-2)"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor"/></svg>
-        </span>
-        <span class="locked__label"><strong>Psychosis Part I</strong><span>Comic book</span></span>
-        <svg class="locked__lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      </li>
-      <li>
-        <span class="locked__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 10.5c.4-.6.9-.6 1.3 0M14.7 10.5c.4-.6.9-.6 1.3 0" stroke-linecap="round"/><path d="M8.5 15.5c1.8 1.2 5.2 1.2 7 0" stroke-linecap="round"/></svg>
-        </span>
-        <span class="locked__label"><strong>Care</strong><span>Game</span></span>
-        <svg class="locked__lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      </li>
-      <li>
-        <span class="locked__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 5.5c-1.6-1-3.8-1.4-6.5-1.2v13c2.7-.2 4.9.2 6.5 1.2V5.5z"/><path d="M12 5.5c1.6-1 3.8-1.4 6.5-1.2v13c-2.7-.2-4.9.2-6.5 1.2V5.5z"/></svg>
-        </span>
-        <span class="locked__label"><strong>How to Be Human</strong><span>Book</span></span>
-        <svg class="locked__lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      </li>
-    </ul>
-    <p class="locked__note reveal">These are real, in progress — just not far enough along to talk about yet.</p>
-  </div>
-</section>
-
-<!-- ============================================================
-     CONTACT + SOCIALS
-     ============================================================ -->
-<section class="view" id="contact" data-view="contact">
-  <div class="wrap view--body">
-    <div class="view__head reveal">
-      <p class="eyebrow">Contact</p>
-      <h1>Get in touch</h1>
-      <p>Fastest way in is the commission request form — but any of these work.</p>
-    </div>
-    <div class="contact-grid">
-      <ul class="contact-list reveal">
-        <li><a href="mailto:nhkrijnsen@gmail.com">nhkrijnsen@gmail.com</a></li>
-        <li><a href="https://ca595.artstation.com" target="_blank" rel="noopener">ArtStation — ca595.artstation.com</a></li>
-        <li><a href="https://sketchfab.com/ca595" target="_blank" rel="noopener">Sketchfab — sketchfab.com/ca595</a></li>
-        <li><a href="https://www.deviantart.com/ca595" target="_blank" rel="noopener">DeviantArt — deviantart.com/ca595</a></li>
-        <!-- >>> EDIT: replace # below with your actual Instagram handle. -->
-        <li><a href="#" style="color:var(--rose);">Instagram — add your handle here</a></li>
-      </ul>
-      <div class="reveal">
-        <p class="eyebrow" style="margin-bottom:0.8rem;">Guestbook</p>
-        <!-- ============================================================
-             >>> TO TURN ON COMMENTS (free, works on GitHub Pages): <<<
-             1. In your repo Settings, turn on Discussions
-             2. Go to https://giscus.app and enter carinatuur-jpg/cari-alexandria
-             3. It generates a <script> tag — paste it inside the div below
-                and delete the .guestbook__fallback paragraph.
-             ============================================================ -->
-        <div class="guestbook__fallback">
-          Comments aren't switched on yet. Until they are, send anything you'd like to say through the request form — it reaches me the same way.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     ABOUT ME
-     ============================================================ -->
-<section class="view" id="about" data-view="about">
-  <div class="wrap view--body about">
-    <div class="view__head reveal">
-      <p class="eyebrow">About</p>
-      <h1>About me</h1>
-    </div>
-    <div class="reveal">
-      <p><strong class="edit">Edit me:</strong> a short paragraph on how you work — pencil and ink on paper for now, why you draw from photos, what you're training toward. Two or three sentences is plenty.</p>
-      <p>Based in Nijmegen, the Netherlands. Drawings are made by hand, then scanned — nothing here is digitally touched up.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     WALL MODE — full-screen version of the background wall
-     ============================================================ -->
-<div class="wallmode" id="wallMode">
-  <p class="wallmode__head">The wall &middot; tap a drawing to open it &middot; tap Home to leave</p>
-  <div class="wallmode__grid" id="wallModeGrid"></div>
+<header class="banner"><a href="#home">Cari’s Alexandria</a></header>
+<main class="wrap" id="app"></main>
+<footer class="foot"><a href="#home">Home</a><a href="#about">About me</a></footer>
+<div class="sheet" id="sheet"><div class="sheet-in" id="sheetIn"></div></div>
+<div class="viewer" id="viewer">
+  <button class="vx" data-act="vclose">Close</button>
+  <img id="vimg" alt="">
+  <p id="vcap"></p>
+  <div class="vnav"><button data-act="vprev" aria-label="Previous">‹</button><button data-act="vnext" aria-label="Next">›</button></div>
 </div>
-
-<!-- ============================================================
-     FULLSCREEN PIECE VIEWER — used by category pages and the wall
-     ============================================================ -->
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Drawing viewer">
-  <div class="viewer__top">
-    <span data-viewer-count>—</span>
-    <button data-viewer-close>Close</button>
-  </div>
-  <div class="viewer__stage">
-    <button class="viewer__nav" data-viewer-prev aria-label="Previous drawing">‹</button>
-    <img data-viewer-img src="" alt="">
-    <button class="viewer__nav" data-viewer-next aria-label="Next drawing">›</button>
-  </div>
-  <div class="viewer__cap">
-    <strong data-viewer-title>—</strong>
-    <span class="viewer__meta" data-viewer-meta>—</span>
-    <p data-viewer-desc></p>
-  </div>
-</div>
-
-<!-- ============================================================
-     DOCK — always present. Home always gets you back here.
-     ============================================================ -->
-<nav class="dock">
-  <div class="dock__side dock__side--left">
-    <button class="dock__btn" data-goto="home" data-short="Art">My <span>Art</span></button>
-    <button class="dock__btn" data-goto="commissions" data-short="Comm.">Commi<span>ssions</span></button>
-    <button class="dock__btn" data-goto="merch" data-short="Merch">Merch</button>
-  </div>
-  <button class="dock__home" data-goto="home" aria-label="Home">Home</button>
-  <div class="dock__side dock__side--right">
-    <button class="dock__btn" data-goto="upcoming" data-short="Next">Upco<span>ming</span></button>
-    <button class="dock__btn" data-goto="contact" data-short="Contact">Cont<span>act</span></button>
-    <button class="dock__btn" data-goto="about" data-short="About">About</button>
-  </div>
-</nav>
 
 <script>
 (function(){
-  "use strict";
+"use strict";
 
-  /* ============================================================
-     THE CATEGORIES
-     To add a picture: find the category below and add one line to
-     its `pieces` array. Only `img` is required — title, medium,
-     date and description are all optional and can be left as ''.
-     Thumbnails: if you don't have a separate cropped thumb, just
-     repeat the same path for both `img` and `thumb`.
-     ============================================================ */
-  var CATEGORIES = {
-    portraits: {
-      label: 'Portraits',
-      pieces: [
-        { img:'images/pink-portrait-1.jpg',        thumb:'images/pink-portrait-1-thumb.jpg',        title:'Portrait',                    medium:'Pencil',   date:'', description:'' },
-        { img:'images/pink-wilbert.jpg',           thumb:'images/pink-wilbert-thumb.jpg',           title:'Wilbert',                     medium:'Pencil',   date:'', description:'' },
-        { img:'images/pink-hulk-anatomy.jpg',      thumb:'images/pink-hulk-anatomy-thumb.jpg',      title:'Anatomy study',               medium:'Pencil',   date:'', description:'' },
-        { img:'images/pink-ogre.jpg',               thumb:'images/pink-ogre-thumb.jpg',              title:'Ogre heads',                  medium:'Ink',      date:'', description:'' },
-        { img:'images/green-seated-man-heads.jpg', thumb:'images/green-seated-man-heads-thumb.jpg', title:'Seated man, head studies',    medium:'Pencil',   date:'', description:'' },
-        { img:'images/green-ink-head-studies.jpg', thumb:'images/green-ink-head-studies-thumb.jpg', title:'Head studies',                medium:'Ink',      date:'', description:'' },
-        { img:'images/green-heads-and-skull.jpg',  thumb:'images/green-heads-and-skull-thumb.jpg',  title:'Heads and skull',             medium:'Charcoal', date:'', description:'' },
-        { img:'images/green-seated-poses.jpg',     thumb:'images/green-seated-poses-thumb.jpg',     title:'Seated figures',              medium:'Pencil',   date:'', description:'' },
-        { img:'images/green-perspective-figures.jpg', thumb:'images/green-perspective-figures-thumb.jpg', title:'Figures in perspective', medium:'Pencil', date:'', description:'' },
-        { img:'images/green-figure-and-cube.jpg',  thumb:'images/green-figure-and-cube-thumb.jpg',  title:'Figure and cube',             medium:'Pencil',   date:'', description:'' }
-      ]
-    },
-    animals: {
-      label: 'Animal Drawings',
-      pieces: [
-        { img:'images/green-chimp.jpg',   thumb:'images/green-chimp-thumb.jpg',   title:'Chimpanzee', medium:'Graphite', date:'', description:'' },
-        { img:'images/green-mouse.jpg',   thumb:'images/green-mouse-thumb.jpg',   title:'Mouse',       medium:'Graphite', date:'', description:'' },
-        { img:'images/green-wolf.jpg',    thumb:'images/green-wolf-thumb.jpg',    title:'Wolf',        medium:'Graphite', date:'', description:'' },
-        { img:'images/green-gosling.jpg', thumb:'images/green-gosling-thumb.jpg', title:'Gosling',     medium:'Graphite', date:'', description:'' },
-        { img:'images/pink-sharks-and-crocodiles.jpg', thumb:'images/pink-sharks-and-crocodiles-thumb.jpg', title:'Sharks and crocodiles', medium:'Ink', date:'', description:'' }
-      ]
-    },
-    /* Empty for now — add pieces the same way once there's work to show. */
-    threed:    { label:'3D',         pieces: [] },
-    digital2d: { label:'Digital 2D', pieces: [] },
-    pixelart:  { label:'Pixel Art',  pieces: [] }
-  };
-  var CATEGORY_ORDER = ['portraits','animals','threed','digital2d','pixelart'];
+/* ============ EDIT HERE ============ */
+var EMAIL = 'nhkrijnsen@gmail.com';
 
-  var $  = function(s,r){ return (r||document).querySelector(s); };
-  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+/* Sizes and prices (cm are the real paper size). */
+var SIZES = [
+  {name:'Postcard', w:10.5, h:14,   price:15, note:'About 45 minutes of drawing. Small, quick, a nice gift.'},
+  {name:'A5',       w:14.8, h:21,   price:30, note:'Room for a face with some detail.'},
+  {name:'A4',       w:21,   h:29.7, price:45, note:'About 3 hours of drawing. The most detail.'}
+];
+var LANES = {
+  portraits:{title:'Portraits', blurb:'A person you love, drawn realistically in graphite pencil from your photo.'},
+  animals:  {title:'Animal drawings', blurb:'Your pet, drawn realistically in graphite pencil from your photo.'}
+  /* Add more commission types here later (same shape), and tag some pieces below with the same key. */
+};
 
-  function allPieces(){
-    var out = [];
-    CATEGORY_ORDER.forEach(function(slug){
-      CATEGORIES[slug].pieces.forEach(function(p){ out.push(p); });
-    });
-    return out;
-  }
+/* BOOKS: one entry per book. "dir" is the folder the images live in.
+   To use subfolders later, move a book's files into e.g. images/pink-book/
+   and change its dir to 'images/pink-book/'. The book is read from the
+   start of each piece id (pink-..., green-...). */
+var BOOKS = {
+  pink:  {name:'The Pink Book',  dir:'images/'},
+  green: {name:'The Green Book', dir:'images/'}
+};
+var CATS = {portraits:'Portraits', animals:'Animals', practice:'Practice and form'};
 
-  /* ---------- view switching ---------- */
-  var views = $$('.view');
-  function showView(name){
-    views.forEach(function(v){ v.classList.toggle('is-active', v.getAttribute('data-view') === name); });
-    $$('.dock__btn').forEach(function(b){ b.classList.toggle('is-current', b.getAttribute('data-goto') === name); });
-    closeWall();
-    window.scrollTo({ top:0, behavior:'auto' });
-    revealNow();
-  }
+/* PIECES: [file name without .jpg, title, category].
+   Each needs NAME.jpg and NAME-thumb.jpg in its book's folder.
+   To move a drawing to another category, change the last word. */
+var RAW = [
+  ['pink-portrait-1','Portrait','portraits'],
+  ['pink-wilbert','Wilbert','portraits'],
+  ['pink-ogre','Ogre heads','portraits'],
+  ['pink-hulk-anatomy','Anatomy study','practice'],
+  ['green-seated-man-heads','Seated man, head studies','practice'],
+  ['green-ink-head-studies','Head studies','practice'],
+  ['green-heads-and-skull','Heads and skull','practice'],
+  ['green-seated-poses','Seated figures','practice'],
+  ['green-perspective-figures','Figures in perspective','practice'],
+  ['green-figure-and-cube','Figure and cube','practice'],
+  ['green-chimp','Chimpanzee','animals'],
+  ['green-mouse','Mouse','animals'],
+  ['green-wolf','Wolf','animals'],
+  ['green-gosling','Gosling','animals'],
+  ['pink-sharks-and-crocodiles','Sharks and crocodiles','animals']
+];
 
-  $$('[data-goto]').forEach(function(el){
-    el.addEventListener('click', function(e){
-      e.preventDefault();
-      var target = el.getAttribute('data-goto');
-      showView(target);
-      if(el.hasAttribute('data-prefill-print')){
-        var sel = $('#f-subject');
-        $$('option', sel).forEach(function(o){
-          if(o.textContent.indexOf('print') !== -1){ sel.value = o.value || o.textContent; sel.dispatchEvent(new Event('change')); }
-        });
-      }
-    });
+var ABOUT = 'I draw realistic portraits of people and pets in graphite pencil, always by hand from your photo. Based in Nijmegen, the Netherlands.';
+/* ============ END EDIT ============ */
+
+var P = RAW.map(function(r){
+  var key = r[0].split('-')[0], b = BOOKS[key];
+  return {id:r[0], title:r[1], cat:r[2], book:key, thumb:b.dir+r[0]+'-thumb.jpg', full:b.dir+r[0]+'.jpg'};
+});
+function byCat(c){return P.filter(function(p){return p.cat===c;});}
+function imgs(list,n){return list.slice(0,n).map(function(p){return '<img src="'+p.thumb+'" alt="" loading="lazy">';}).join('');}
+
+var app = document.getElementById('app'), sheet = document.getElementById('sheet'), sheetIn = document.getElementById('sheetIn');
+var viewer = document.getElementById('viewer'), vimg = document.getElementById('vimg'), vcap = document.getElementById('vcap');
+var tab = 'books', vset = [], vi = 0;
+
+function home(){
+  var mix = P.filter(function(p,i){return i%2===0;});
+  return '<p class="tag">Realistic pencil portraits of people and pets, drawn by hand from your photo.</p>'+
+    '<div class="bigs">'+
+    '<a class="big" href="#commissions"><div class="collage">'+imgs(byCat('portraits'),3)+'</div><span>Commissions</span></a>'+
+    '<a class="big" href="#portfolio"><div class="collage">'+imgs(mix,6)+'</div><span>Portfolio</span></a>'+
+    '</div>';
+}
+
+function commissions(){
+  var out = '<h1>Commissions</h1><p class="lead">Pick a type, then a size. Tap a size to see it at real proportions.</p>';
+  Object.keys(LANES).forEach(function(k){
+    var L = LANES[k], list = byCat(k), first = list[0];
+    out += '<section class="panel"><div class="collage">'+imgs(list,3)+'</div><div class="body"><h2>'+L.title+'</h2><p>'+L.blurb+'</p><div class="sizes">'+
+      SIZES.map(function(s,i){
+        return '<button class="size" data-act="size" data-lane="'+k+'" data-i="'+i+'"><div class="box" style="width:calc(var(--s)*'+s.w+');height:calc(var(--s)*'+s.h+')">'+(first?'<img src="'+first.thumb+'" alt="">':'')+'</div>'+s.name+'<br><b>€'+s.price+'</b></button>';
+      }).join('')+'</div></div></section>';
   });
+  out += '<h2>How it works</h2><ol class="steps">'+
+    '<li>Pick a size and tap Order. An email opens; attach your photo.</li>'+
+    '<li>I reply to confirm the photo works and when it will be ready.</li>'+
+    '<li>You pay by bank transfer, then I start drawing.</li>'+
+    '<li>You get a high-resolution scan by email.</li></ol>';
+  return out;
+}
 
-  /* ---------- home: cards ---------- */
-  (function(){
-    var wrap = $('#cards');
-    CATEGORY_ORDER.forEach(function(slug){
-      var cat = CATEGORIES[slug];
-      var has = cat.pieces.length > 0;
-      var btn = document.createElement('button');
-      btn.className = 'card' + (has ? '' : ' card--empty');
-      btn.type = 'button';
-      btn.innerHTML =
-        (has
-          ? '<div class="card__thumb"><img src="' + cat.pieces[0].thumb + '" loading="lazy" alt="' + cat.label + '"></div>'
-          : '<div class="card__thumb"><span>Coming soon</span></div>'
-        ) +
-        '<div class="card__meta"><strong>' + cat.label + '</strong><span>' + cat.pieces.length + ' plate' + (cat.pieces.length === 1 ? '' : 's') + '</span></div>';
-      btn.addEventListener('click', function(){ openCategory(slug); });
-      wrap.appendChild(btn);
+function openSheet(k,i){
+  var s = SIZES[i], L = LANES[k], first = byCat(k)[0], sc = 9;
+  var subj = 'Commission: '+L.title+', '+s.name;
+  var body = 'Hi Cari,\n\nI would like to order a '+s.name+' drawing ('+L.title.toLowerCase()+', €'+s.price+').\n\nName:\nOccasion or deadline (optional):\n\nI will attach my reference photo to this email.\n';
+  sheetIn.innerHTML = '<button class="close" data-act="sclose">Close</button>'+
+    '<h2>'+L.title+', '+s.name+'</h2>'+
+    '<div class="art"><span class="vh">'+s.h+' cm</span><div class="box" style="width:'+(s.w*sc)+'px;height:'+(s.h*sc)+'px">'+(first?'<img src="'+first.full+'" alt="">':'')+'</div><span></span><span class="hw">'+s.w+' cm</span></div>'+
+    '<div class="price">€'+s.price+'</div><p class="fine">'+s.note+' Graphite pencil, realistic. You get a high-resolution scan by email.</p>'+
+    '<a class="order" href="mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)+'">Order this</a>'+
+    '<p class="fine">Nothing starts until I confirm your photo works. You pay after that.</p>';
+  sheet.classList.add('open');
+}
+function closeSheet(){sheet.classList.remove('open');}
+
+function portfolio(){
+  var out = '<h1>Portfolio</h1><div class="tabs"><button data-act="tab" data-tab="books" class="'+(tab==='books'?'on':'')+'">Books</button><button data-act="tab" data-tab="cats" class="'+(tab==='cats'?'on':'')+'">Categories</button></div>';
+  if(tab==='books'){
+    Object.keys(BOOKS).forEach(function(k){
+      var n = P.filter(function(p){return p.book===k;}).length;
+      out += '<a class="bar" href="#book-'+k+'"><b>'+BOOKS[k].name+'</b><small>'+n+' drawings</small></a>';
     });
-  })();
-
-  /* ---------- category view ---------- */
-  function openCategory(slug){
-    var cat = CATEGORIES[slug];
-    $('#categoryTitle').textContent = cat.label;
-    $('#categorySub').textContent = cat.pieces.length
-      ? cat.pieces.length + ' plate' + (cat.pieces.length === 1 ? '' : 's') + ' — tap one to see it full size.'
-      : 'Nothing here yet — check back soon.';
-    var grid = $('#categoryGrid');
-    grid.innerHTML = '';
-    if(!cat.pieces.length){
-      var empty = document.createElement('div');
-      empty.className = 'gallery__empty';
-      empty.innerHTML = '<strong>Coming soon</strong>This category is set up and ready — plates just haven’t been added yet.';
-      grid.appendChild(empty);
-    } else {
-      cat.pieces.forEach(function(p, i){
-        var b = document.createElement('button');
-        b.className = 'plate-btn';
-        b.type = 'button';
-        b.innerHTML =
-          '<img src="' + p.thumb + '" loading="lazy" alt="' + (p.title || cat.label).replace(/"/g,'&quot;') + '">' +
-          '<span class="plate-btn__cap"><b>' + (p.title || cat.label) + '</b><span>' + (p.medium || '') + '</span></span>';
-        b.addEventListener('click', function(){ openViewer(cat.pieces, i); });
-        grid.appendChild(b);
-      });
-    }
-    showView('category');
-  }
-
-  /* ---------- fullscreen piece viewer ---------- */
-  var viewer = $('#viewer'), viewerImg = $('[data-viewer-img]');
-  var viewerSet = [], viewerIdx = 0;
-
-  function paintViewer(){
-    var p = viewerSet[viewerIdx];
-    if(!p) return;
-    viewerImg.src = p.img;
-    viewerImg.alt = p.title || '';
-    $('[data-viewer-title]').textContent = p.title || 'Untitled';
-    var metaBits = [];
-    if(p.medium) metaBits.push(p.medium);
-    if(p.date) metaBits.push(p.date);
-    $('[data-viewer-meta]').textContent = metaBits.join(' · ') || '—';
-    var descEl = $('[data-viewer-desc]');
-    descEl.textContent = p.description || '';
-    descEl.style.display = p.description ? 'block' : 'none';
-    $('[data-viewer-count]').textContent = (viewerIdx + 1) + ' of ' + viewerSet.length;
-  }
-  function openViewer(set, i){
-    viewerSet = set; viewerIdx = i; paintViewer();
-    viewer.classList.add('is-open'); document.body.style.overflow = 'hidden';
-  }
-  function closeViewer(){ viewer.classList.remove('is-open'); document.body.style.overflow = ''; }
-  function stepViewer(n){ viewerIdx = (viewerIdx + n + viewerSet.length) % viewerSet.length; paintViewer(); }
-
-  $('[data-viewer-close]').addEventListener('click', closeViewer);
-  $('[data-viewer-prev]').addEventListener('click', function(){ stepViewer(-1); });
-  $('[data-viewer-next]').addEventListener('click', function(){ stepViewer(1); });
-  viewer.addEventListener('click', function(e){ if(e.target === viewer) closeViewer(); });
-  document.addEventListener('keydown', function(e){
-    if(viewer.classList.contains('is-open')){
-      if(e.key === 'Escape')     closeViewer();
-      if(e.key === 'ArrowLeft')  stepViewer(-1);
-      if(e.key === 'ArrowRight') stepViewer(1);
-    }
-    if(e.key === 'Escape' && document.body.classList.contains('wall-open')) closeWall();
-  });
-
-  /* ---------- background wall + wall mode ---------- */
-  var wallPieces = allPieces();
-
-  (function(){
-    var grid = $('#homeWallGrid');
-    // repeat the set a couple of times so the wallpaper tiles nicely
-    var tiles = wallPieces.concat(wallPieces).concat(wallPieces);
-    tiles.forEach(function(p){
-      var img = document.createElement('img');
-      img.src = p.thumb; img.loading = 'lazy'; img.alt = '';
-      grid.appendChild(img);
-    });
-    $('#homeWall').addEventListener('click', openWall);
-    $('#wallHintBtn').addEventListener('click', openWall);
-  })();
-
-  (function(){
-    var grid = $('#wallModeGrid');
-    wallPieces.forEach(function(p, i){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.innerHTML = '<img src="' + p.thumb + '" loading="lazy" alt="' + (p.title||'').replace(/"/g,'&quot;') + '">';
-      b.addEventListener('click', function(){ openViewer(wallPieces, i); });
-      grid.appendChild(b);
-    });
-  })();
-
-  function openWall(){
-    document.body.classList.add('wall-open');
-    $('#wallMode').classList.add('is-open');
-  }
-  function closeWall(){
-    document.body.classList.remove('wall-open');
-    $('#wallMode').classList.remove('is-open');
-  }
-  // Home button always exits wall mode too, since it already routes to showView('home').
-
-  /* ---------- prefill the form from lane buttons ---------- */
-  $$('[data-prefill]').forEach(function(a){
-    a.addEventListener('click', function(){
-      var want = a.getAttribute('data-prefill').replace(/&amp;/g,'&');
-      var sel = $('#f-subject');
-      $$('option', sel).forEach(function(o){
-        if(o.textContent.trim() === want){ sel.value = o.value || o.textContent; }
-      });
-    });
-  });
-
-  /* ---------- order form: plate dropdown + print/commission toggle ---------- */
-  (function(){
-    var subject = $('#f-subject');
-    var plate   = $('#f-plate');
-    if(!subject || !plate) return;
-
-    CATEGORY_ORDER.forEach(function(slug){
-      var cat = CATEGORIES[slug];
-      if(!cat.pieces.length) return;
-      var group = document.createElement('optgroup');
-      group.label = cat.label;
-      cat.pieces.forEach(function(p){
-        var o = document.createElement('option');
-        o.textContent = (p.title || cat.label) + ' — ' + cat.label;
-        group.appendChild(o);
-      });
-      plate.appendChild(group);
-    });
-
-    function sync(){
-      var isPrint = subject.value.indexOf('print') !== -1;
-      function toggle(sel, hide){
-        document.querySelectorAll(sel).forEach(function(el){
-          el.hidden = hide;
-          el.querySelectorAll('input, select, textarea').forEach(function(f){
-            if(f.hasAttribute('data-keep-disabled')) return;
-            f.disabled = hide;
-          });
-        });
-      }
-      toggle('[data-print-only]', !isPrint);
-      toggle('[data-commission-only]', isPrint);
-      var subjLabel = document.querySelector('label[for="f-subject"]');
-      if(subjLabel) subjLabel.textContent = isPrint ? 'What would you like?' : 'What should I draw?';
-      var brief = $('#f-brief');
-      if(brief){
-        brief.placeholder = isPrint
-          ? 'Anything you want me to know — who it is for, a deadline, whether you want it signed to someone.'
-          : 'Who or what is in the photo, whether it is a gift, any deadline, anything you want emphasised.';
-      }
-    }
-    subject.addEventListener('change', sync);
-    sync();
-  })();
-
-  var form   = $('[data-order-form]');
-  var status = $('[data-form-status]');
-  function say(msg, ok){
-    status.textContent = msg;
-    status.className = 'form__status is-shown ' + (ok ? 'is-ok' : 'is-bad');
-  }
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(form.getAttribute('action').indexOf('YOUR_FORM_ID') !== -1){
-      var to = 'nhkrijnsen@gmail.com';
-      var body =
-        'Name: '            + $('#f-name').value    + '\n' +
-        'Email: '           + $('#f-email').value   + '\n' +
-        'Subject: '         + $('#f-subject').value + '\n' +
-        'Detail level: '    + $('#f-tier').value    + '\n' +
-        'Reference photo: ' + $('#f-photo').value   + '\n\n' +
-        $('#f-brief').value;
-      window.location.href = 'mailto:' + to +
-        '?subject=' + encodeURIComponent('Drawing request from ' + $('#f-name').value) +
-        '&body='    + encodeURIComponent(body);
-      say('Opening your email app — send the message that appears and it reaches me.', true);
-      return;
-    }
-    var btn = $('button[type=submit]', form);
-    btn.disabled = true;
-    say('Sending…', true);
-    fetch(form.getAttribute('action'), {
-      method:  'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }
-    }).then(function(res){
-      if(res.ok){ form.reset(); say('Request sent. I’ll get back to you within a couple of days.', true); }
-      else { say('That didn’t send. Email me directly and I’ll pick it up from there.', false); }
-    }).catch(function(){
-      say('That didn’t send. Email me directly and I’ll pick it up from there.', false);
-    }).then(function(){ btn.disabled = false; });
-  });
-
-  /* ---------- reveal on scroll ---------- */
-  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } });
-  }, { rootMargin:'0px 0px -60px 0px' }) : null;
-  function revealNow(){
-    $$('.view.is-active .reveal').forEach(function(el){
-      if(io) io.observe(el); else el.classList.add('is-in');
+  } else {
+    Object.keys(CATS).forEach(function(k){
+      out += '<a class="bar" href="#cat-'+k+'"><b>'+CATS[k]+'</b><small>'+byCat(k).length+' drawings</small></a>';
     });
   }
-  revealNow();
+  return out;
+}
+
+function gallery(title,list){
+  vset = list;
+  return '<a class="back" href="#portfolio">← Portfolio</a><h1>'+title+'</h1><div class="masonry" style="margin-top:1rem">'+
+    list.map(function(p,i){return '<button data-act="view" data-i="'+i+'"><img src="'+p.thumb+'" alt="'+p.title+'" loading="lazy"></button>';}).join('')+'</div>';
+}
+
+function about(){
+  return '<div class="about"><h1>About me</h1><p class="lead">'+ABOUT+'</p><p>Questions or a custom idea? <a href="mailto:'+EMAIL+'">'+EMAIL+'</a></p></div>';
+}
+
+function openViewer(i){vi = i; paint(); viewer.classList.add('open');}
+function paint(){var p = vset[vi]; vimg.src = p.full; vimg.alt = p.title; vcap.textContent = p.title;}
+function closeViewer(){viewer.classList.remove('open');}
+function step(n){vi = (vi+n+vset.length)%vset.length; paint();}
+
+function render(){
+  closeSheet(); closeViewer();
+  var h = location.hash.slice(1) || 'home', html;
+  if(h==='commissions') html = commissions();
+  else if(h==='portfolio') html = portfolio();
+  else if(h==='about') html = about();
+  else if(h.indexOf('book-')===0 && BOOKS[h.slice(5)]){var b = h.slice(5); html = gallery(BOOKS[b].name, P.filter(function(p){return p.book===b;}));}
+  else if(h.indexOf('cat-')===0 && CATS[h.slice(4)]) html = gallery(CATS[h.slice(4)], byCat(h.slice(4)));
+  else html = home();
+  app.innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+document.addEventListener('click',function(e){
+  if(e.target===sheet) closeSheet();
+  if(e.target===viewer) closeViewer();
+  var t = e.target.closest('[data-act]'); if(!t) return;
+  var a = t.dataset.act;
+  if(a==='size') openSheet(t.dataset.lane,+t.dataset.i);
+  else if(a==='sclose') closeSheet();
+  else if(a==='tab'){tab = t.dataset.tab; app.innerHTML = portfolio();}
+  else if(a==='view') openViewer(+t.dataset.i);
+  else if(a==='vclose') closeViewer();
+  else if(a==='vprev') step(-1);
+  else if(a==='vnext') step(1);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeSheet(); closeViewer();}
+  if(viewer.classList.contains('open')){if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1);}
+});
+window.addEventListener('hashchange',render);
+render();
 })();
 </script>
 </body>
